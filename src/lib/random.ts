@@ -11,6 +11,9 @@ export function createRandom(seed: number): Random {
     state = (state * 16807) % 2147483647;
     return state / 2147483647;
   };
+  // The first outputs of a small seed are all close to 0, so skip them.
+  for (let i = 0; i < 5; i++) next();
+
   return {
     next,
     gaussian: () => Math.sqrt(-2 * Math.log(next())) * Math.cos(2 * Math.PI * next()),
