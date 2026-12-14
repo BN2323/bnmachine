@@ -1,0 +1,10 @@
+---
+import katex from 'katex';
+
+interface Props {
+  latex: string;
+}
+const { latex } = Astro.props;
+---
+
+<Fragment set:html={katex.renderToString(latex, { displayMode: true })} />

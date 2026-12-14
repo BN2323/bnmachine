@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string;
+  number: number;
+  title: string;
+  intro: string;
+  class?: string;
+}
+const { id, number, title, intro, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['section', 'step', className]}>
+  <div class="wrap">
+    <h2>
+      {number}. {title}
+    </h2>
+    <p class="intro">{intro}</p>
+    <slot />
+  </div>
+</section>

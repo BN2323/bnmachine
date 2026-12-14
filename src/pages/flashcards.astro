@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import PageHeader from '@/components/PageHeader.astro';
+import Flashcards from '@/components/practice/Flashcards';
+import Page from '@/layouts/Page.astro';
+import { getLessonNames, inCourseOrder } from '@/lib/lessons';
+
+const cards = (await inCourseOrder(await getCollection('shortAnswer'))).map((q) => q.data);
+---
+
+<Page title="Flashcards" description="Short-answer flashcards for every machine learning lesson.">
+  <PageHeader
+    band="blue"
+    title="Flashcards"
+    intro={`${cards.length} short-answer questions. Say the answer aloud before you turn the card.`}
+  >
+    <Flashcards client:load cards={cards} lessons={await getLessonNames()} />
+  </PageHeader>
+</Page>

@@ -1,0 +1,26 @@
+---
+import LessonGame from '@/components/LessonGame.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Page from '@/layouts/Page.astro';
+import { getLessons } from '@/lib/lessons';
+
+const lessons = await getLessons();
+---
+
+<Page title="Mini games" description="Ten machine learning mini games, one for every lesson.">
+  <PageHeader
+    band="pink"
+    title="Ten mini games"
+    intro="One for every lesson. Beat your own best score, then pass the phone to a friend."
+  />
+  <div class="wrap section games">
+    {lessons.map(({ id, data }) => (
+      <section class="tinted">
+        <a href={`/lessons/${id}/`}>
+          Lesson {data.order}: {data.title}
+        </a>
+        <LessonGame lesson={id} />
+      </section>
+    ))}
+  </div>
+</Page>

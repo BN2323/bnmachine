@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+  band: 'blue' | 'coral' | 'yellow' | 'pink';
+}
+const { title, intro, band } = Astro.props;
+---
+
+<header class={`band band--${band}`}>
+  <div class="wrap">
+    <h1>{title}</h1>
+    <p class="intro">{intro}</p>
+    <slot />
+  </div>
+</header>

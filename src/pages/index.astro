@@ -1,0 +1,84 @@
+---
+import { Tokkae } from '@/components/Tokkae';
+import HeroKMeans from '@/components/demos/HeroKMeans';
+import LessonPath from '@/components/progress/LessonPath';
+import Page from '@/layouts/Page.astro';
+import { bandFor, getLessons } from '@/lib/lessons';
+
+const lessons = (await getLessons()).map(({ id, data }) => ({
+  id,
+  title: data.title,
+  summary: data.summary,
+  minutes: data.minutes,
+  priority: data.priority,
+  band: bandFor(data.order),
+}));
+---
+
+<Page
+  title="Machine learning in one night"
+  description="Learn machine learning from zero with ten short lessons, interactive demos, mini games and exam-style cases."
+>
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Machine learning in one night</h1>
+        <p>
+          Ten short lessons, from zero to exam-ready. Tokkae the gecko stays awake with you. Start
+          at lesson 1 and follow the order.
+        </p>
+        <a class="button primary" href="/lessons/ai/">
+          Start lesson 1
+        </a>
+      </div>
+      <Tokkae
+        className="hero-mascot"
+        label="Tokkae, a blue cartoon gecko with orange spots, waving"
+      />
+    </div>
+  </header>
+  <HeroKMeans client:load />
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Every lesson works the same way</h2>
+      <ol class="how">
+        <li>
+          <b>Get the idea</b> in plain words.
+        </li>
+        <li>
+          <b>See it</b> move in a demo.
+        </li>
+        <li>
+          <b>Learn it</b>: the notes and formulas you need.
+        </li>
+        <li>
+          <b>Play it</b> in a mini game.
+        </li>
+        <li>
+          <b>Explain it</b>, as if the exam gave you a graph.
+        </li>
+        <li>
+          <b>Check it</b> with a few questions.
+        </li>
+      </ol>
+      <p>
+        The coloured map above is already machine learning. It is k-means, sorting dots into groups
+        without being told the answer. Click it to add your own dots. Lesson 9 explains how it
+        works.
+      </p>
+    </div>
+  </section>
+
+  <LessonPath client:load lessons={lessons} />
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Short on time?</h2>
+      <p class="intro">
+        Do the four lessons marked “many exam calculations” first. They hold most of the formulas
+        and calculations. Then read the <a href="/cheat-sheet/">cheat sheet</a> once, and sleep.
+      </p>
+    </div>
+  </section>
+</Page>

@@ -1,0 +1,154 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Tokkae } from '@/components/Tokkae';
+import AnswerRecipe from '@/components/content/AnswerRecipe.astro';
+import WatchOut from '@/components/content/WatchOut.astro';
+import Worked from '@/components/content/Worked.astro';
+import CaseList from '@/components/cases/CasePractice';
+import LessonDemos from '@/components/LessonDemos.astro';
+import LessonGame from '@/components/LessonGame.astro';
+import LessonStep from '@/components/LessonStep.astro';
+import Quiz from '@/components/practice/Quiz';
+import FinishLesson from '@/components/progress/FinishLesson';
+import Page from '@/layouts/Page.astro';
+import { bandFor, getLessons } from '@/lib/lessons';
+
+interface Props {
+  lesson: CollectionEntry<'lessons'>;
+  next?: CollectionEntry<'lessons'>;
+  total: number;
+}
+
+export async function getStaticPaths() {
+  const lessons = await getLessons();
+  return lessons.map((lesson, i) => ({
+    params: { lesson: lesson.id },
+    props: { lesson, next: lessons[i + 1], total: lessons.length },
+  }));
+}
+
+const { lesson, next, total } = Astro.props;
+const { order, title, idea, analogy, goals, minutes, tryThis } = lesson.data;
+const { Content, headings } = await render(lesson);
+
+const belongsHere = (entry: { data: { lesson: string } }) => entry.data.lesson === lesson.id;
+const questions = (await getCollection('multipleChoice', belongsHere)).map((q) => q.data);
+const cases = (await getCollection('cases', belongsHere)).map((c) => c.data);
+
+const STEPS = [
+  ['idea', 'Idea'],
+  ['see', 'See it'],
+  ['learn', 'Learn it'],
+  ['play', 'Play it'],
+  ['explain', 'Explain it'],
+  ['check', 'Check it'],
+];
+---
+
+<Page title={title} description={idea}>
+  <header id="idea" class={`band ${bandFor(order)}`}>
+    <div class="wrap lesson-head">
+      <div>
+        <p>
+          Lesson {order} of {total}. About {minutes} minutes.
+        </p>
+        <h1>{title}</h1>
+        <p class="intro">{idea}</p>
+        <p class="goals-title">
+          <b>After this lesson you can:</b>
+        </p>
+        <ul>
+          {goals.map((goal) => (
+            <li>{goal}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="analogy">
+        <p>{analogy}</p>
+        <Tokkae />
+      </div>
+    </div>
+  </header>
+
+  <nav class="step-nav" aria-label="Steps in this lesson">
+    <ol>
+      {STEPS.map(([id, label], i) => (
+        <li>
+          <a href={`#${id}`}>
+            {i + 1}. {label}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <LessonStep id="see" number={2} title="See it" intro={tryThis} class="tinted">
+    <LessonDemos lesson={lesson.id} />
+  </LessonStep>
+
+  <LessonStep
+    id="learn"
+    number={3}
+    title="Learn it"
+    intro="Read slowly and redo each worked example on paper. Words in bold are the ones to use in the exam."
+  >
+    <div class="notes">
+      <div class="prose">
+        <Content components={{ Worked, WatchOut }} />
+      </div>
+      <nav class="contents" aria-label="In these notes">
+        <b>In these notes</b>
+        <ol>
+          {headings.map(({ slug, text }) => (
+            <li>
+              <a href={`#${slug}`}>{text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </LessonStep>
+
+  <LessonStep
+    id="play"
+    number={4}
+    title="Play it"
+    intro="A quick mini game to make it stick."
+    class={`band ${bandFor(order + 1)}`}
+  >
+    <LessonGame lesson={lesson.id} />
+  </LessonStep>
+
+  <LessonStep
+    id="explain"
+    number={5}
+    title="Explain it"
+    intro="Exams often show a graph or a story and ask you to explain it. Write your answer first, then mark it."
+    class="tinted"
+  >
+    <div class="cases">
+      <AnswerRecipe />
+      <CaseList client:visible cases={cases} />
+    </div>
+  </LessonStep>
+
+  <LessonStep
+    id="check"
+    number={6}
+    title="Check it"
+    intro={`${questions.length} quick questions. Mistakes are saved on the quiz page, so you can retry them later.`}
+  >
+    <Quiz client:visible questions={questions} />
+  </LessonStep>
+
+  <section class={`band ${bandFor(order)}`}>
+    <div class="wrap">
+      <FinishLesson
+        client:visible
+        lesson={lesson.id}
+        goals={goals}
+        next={next && { id: next.id, title: next.data.title }}
+      />
+    </div>
+  </section>
+</Page>

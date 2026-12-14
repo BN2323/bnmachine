@@ -1,0 +1,32 @@
+---
+import { Tokkae } from './Tokkae';
+
+const LINKS = [
+  ['/', 'Lessons'],
+  ['/games/', 'Games'],
+  ['/cases/', 'Explain a case'],
+  ['/cheat-sheet/', 'Cheat sheet'],
+  ['/flashcards/', 'Flashcards'],
+  ['/quiz/', 'Quiz'],
+];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => href === path || (href === '/' && path.startsWith('/lessons/'));
+---
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="/">
+      <Tokkae headOnly className="logo-face" />
+      <span class="display">BNMachine</span>
+    </a>
+    <ul>
+      {LINKS.map(([href, label]) => (
+        <li>
+          <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>

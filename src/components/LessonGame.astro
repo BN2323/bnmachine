@@ -1,0 +1,30 @@
+---
+import BeatTheRobot from './games/BeatTheRobot';
+import {
+  BestQuestion,
+  ChartDetective,
+  ModelDoctor,
+  SortTheTask,
+  WhichClass,
+} from './games/ChoiceGames';
+import EyeballTheLine from './games/EyeballTheLine';
+import OutlierHunter from './games/OutlierHunter';
+import PlaceTheCentroids from './games/PlaceTheCentroids';
+import TuneTheNeuron from './games/TuneTheNeuron';
+
+interface Props {
+  lesson: string;
+}
+const { lesson } = Astro.props;
+---
+
+{lesson === 'ai' && <BeatTheRobot client:visible />}
+{lesson === 'ml' && <SortTheTask client:visible />}
+{lesson === 'data' && <OutlierHunter client:visible />}
+{lesson === 'viz' && <ChartDetective client:visible />}
+{lesson === 'lin' && <EyeballTheLine client:visible />}
+{lesson === 'log' && <WhichClass client:visible />}
+{lesson === 'eval' && <ModelDoctor client:visible />}
+{lesson === 'tree' && <BestQuestion client:visible />}
+{lesson === 'clus' && <PlaceTheCentroids client:visible />}
+{lesson === 'nn' && <TuneTheNeuron client:visible />}

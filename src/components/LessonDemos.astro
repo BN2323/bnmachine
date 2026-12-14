@@ -1,0 +1,76 @@
+---
+import ChartChooser from './demos/ChartChooser';
+import CorrelationPlot from './demos/CorrelationPlot';
+import Dartboard from './demos/Dartboard';
+import DistanceGrid from './demos/DistanceGrid';
+import FootballTree from './demos/FootballTree';
+import ImpurityMeter from './demos/ImpurityMeter';
+import KMeansLab from './demos/KMeansLab';
+import LearningFromExamples from './demos/LearningFromExamples';
+import LineFitter from './demos/LineFitter';
+import NetworkTrainer from './demos/NetworkTrainer';
+import NeuronInspector from './demos/NeuronInspector';
+import OutlierPlot from './demos/OutlierPlot';
+import OverfittingLab from './demos/OverfittingLab';
+import PopOut from './demos/PopOut';
+import ScalingPlot from './demos/ScalingPlot';
+import SigmoidFitter from './demos/SigmoidFitter';
+import SoftmaxSliders from './demos/SoftmaxSliders';
+import ThresholdExplorer from './demos/ThresholdExplorer';
+import VacuumAgent from './demos/VacuumAgent';
+
+interface Props {
+  lesson: string;
+}
+const { lesson } = Astro.props;
+---
+
+<div class="demo-grid">
+  {lesson === 'ai' && <VacuumAgent client:visible />}
+  {lesson === 'ml' && <LearningFromExamples client:visible />}
+  {lesson === 'data' && (
+    <>
+      <OutlierPlot client:visible />
+      <CorrelationPlot client:visible />
+      <ScalingPlot client:visible />
+    </>
+  )}
+  {lesson === 'viz' && (
+    <>
+      <PopOut client:visible />
+      <ChartChooser client:visible />
+    </>
+  )}
+  {lesson === 'lin' && <LineFitter client:visible />}
+  {lesson === 'log' && (
+    <>
+      <SigmoidFitter client:visible />
+      <SoftmaxSliders client:visible />
+    </>
+  )}
+  {lesson === 'eval' && (
+    <>
+      <ThresholdExplorer client:visible />
+      <OverfittingLab client:visible />
+    </>
+  )}
+  {lesson === 'tree' && (
+    <>
+      <FootballTree client:visible />
+      <ImpurityMeter client:visible />
+      <Dartboard client:visible />
+    </>
+  )}
+  {lesson === 'clus' && (
+    <>
+      <KMeansLab client:visible />
+      <DistanceGrid client:visible />
+    </>
+  )}
+  {lesson === 'nn' && (
+    <>
+      <NetworkTrainer client:visible />
+      <NeuronInspector client:visible />
+    </>
+  )}
+</div>

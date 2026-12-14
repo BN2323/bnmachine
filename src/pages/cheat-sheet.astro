@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Formula from '@/components/content/Formula.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import mustKnow from '@/content/mustKnow.json';
+import Page from '@/layouts/Page.astro';
+import { inCourseOrder } from '@/lib/lessons';
+import { boldToHtml } from '@/lib/richText';
+
+const formulas = (await inCourseOrder(await getCollection('formulas'))).map((f) => f.data);
+const calculations = (await inCourseOrder(await getCollection('calculations'))).map((c) => c.data);
+---
+
+<Page
+  title="Cheat sheet"
+  description="Every formula, thirty must-know lines and fifteen solved calculations."
+>
+  <PageHeader
+    band="yellow"
+    title="Every formula"
+    intro="Cover the formulas, read only the names, and write each one from memory."
+  >
+    <div class="formulas">
+      {formulas.map((formula) => (
+        <div>
+          <b>{formula.name}</b>
+          <Formula latex={formula.latex} />
+        </div>
+      ))}
+    </div>
+  </PageHeader>
+  <div class="wrap section">
+    <div class="prose">
+      <h2>{mustKnow.length} lines to know cold</h2>
+      <ol>
+        {mustKnow.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ol>
+      <h2>Calculation drills</h2>
+      <p>Solve each one on paper first, then open the working.</p>
+      {calculations.map((calculation) => (
+        <details>
+          <summary>
+            {calculation.title}. {calculation.question}
+          </summary>
+          <ol>
+            {calculation.steps.map((step) => (
+              <li set:html={boldToHtml(step)} />
+            ))}
+          </ol>
+        </details>
+      ))}
+    </div>
+  </div>
+</Page>

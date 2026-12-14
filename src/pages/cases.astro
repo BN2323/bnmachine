@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import CaseList from '@/components/cases/CasePractice';
+import AnswerRecipe from '@/components/content/AnswerRecipe.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Page from '@/layouts/Page.astro';
+import { getLessons } from '@/lib/lessons';
+
+const lessons = await getLessons();
+const cases = (await getCollection('cases')).map((c) => c.data);
+---
+
+<Page
+  title="Explain a case"
+  description="Exam-style graphs and scenarios to explain, with marking points and model answers."
+>
+  <PageHeader
+    band="coral"
+    title="Explain a case"
+    intro={`${cases.length} graphs and stories, like the ones an exam gives you. Write your answer, then mark it. With a friend, one explains and the other marks.`}
+  >
+    <ul class="jump">
+      {lessons.map(({ id, data }) => (
+        <li>
+          <a href={`#${id}`}>{data.shortTitle}</a>
+        </li>
+      ))}
+    </ul>
+  </PageHeader>
+  <div class="tinted section">
+    <div class="wrap cases">
+      <AnswerRecipe />
+      {lessons.map(({ id, data }) => (
+        <>
+          <h2 id={id}>{data.title}</h2>
+          <CaseList client:visible cases={cases.filter((c) => c.lesson === id)} />
+        </>
+      ))}
+    </div>
+  </div>
+</Page>

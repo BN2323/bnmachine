@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/dela-gothic-one';
+import 'katex/dist/katex.min.css';
+import '@/styles/global.css';
+import SiteNav from '@/components/SiteNav.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | BNMachine</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <SiteNav />
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          A free study site for an introductory machine learning course. The questions are for
+          practice and are not official exam questions. Data in the demos and cases is made up. Your
+          progress, answers and scores stay in this browser.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+const STEPS = [
+  ['Axes', 'Say what the graph shows: “This plots error against epochs.”'],
+  ['Pattern', 'Describe it with two or three numbers: “It falls from 0.5 to 0.04.”'],
+  ['Meaning', 'Use the course word: “The growing gap is overfitting.”'],
+  ['Advice', 'Say what you would do: “Stop training at epoch 5.”'],
+];
+---
+
+<div class="recipe">
+  <h3>How to explain any graph in an exam</h3>
+  <ol>
+    {STEPS.map(([name, example]) => (
+      <li>
+        <b>{name}.</b> {example}
+      </li>
+    ))}
+  </ol>
+</div>
