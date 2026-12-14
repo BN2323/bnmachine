@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { Tokkae } from '@/components/Tokkae';
 import { Row, Select } from '@/components/ui/controls';
+import { plural } from '@/lib/format';
 import { createRandom, shuffle } from '@/lib/random';
 import { lessonColor, type LessonName } from './lessonColor';
 import { ProgressBar } from './ProgressBar';
@@ -18,12 +19,16 @@ interface Props {
 }
 
 const ALL = 'all';
+/** How many other cards come before a forgotten card returns. */
+const RETURN_AFTER = 3;
 
-/** Cards you know leave the pile. The others go to the bottom and come back later. */
+/** Cards you know leave the pile. Forgotten cards come back after a few others. */
 export default function Flashcards({ cards, lessons }: Props) {
   const [lesson, setLesson] = useState(ALL);
   const [pile, setPile] = useState(cards);
   const [isFlipped, setFlipped] = useState(false);
+  const [forgotten, setForgotten] = useState<string[]>([]);
+  const [note, setNote] = useState('');
   const total = lesson === ALL ? cards.length : cards.filter((c) => c.lesson === lesson).length;
   const known = total - pile.length;
   const card = pile[0];
@@ -34,7 +39,24 @@ export default function Flashcards({ cards, lessons }: Props) {
   };
   const open = (next: string) => {
     setLesson(next);
+    setForgotten([]);
+    setNote('');
     show(next === ALL ? cards : cards.filter((c) => c.lesson === next));
+  };
+  const keep = () => {
+    const others = pile.slice(1);
+    const wait = Math.min(RETURN_AFTER, others.length);
+    show([...others.slice(0, wait), card, ...others.slice(wait)]);
+    setForgotten([...forgotten, card.id]);
+    setNote(
+      wait
+        ? `No problem. That card comes back after ${plural(wait, 'card')}.`
+        : 'Last one. Try again.',
+    );
+  };
+  const remove = () => {
+    show(pile.slice(1));
+    setNote(`Well done. Card removed, ${pile.length - 1} left.`);
   };
   const shufflePile = () => show(shuffle(pile, createRandom(Math.floor(Math.random() * 1e9) + 1)));
 
@@ -69,7 +91,10 @@ export default function Flashcards({ cards, lessons }: Props) {
             <button className="flashcard" onClick={() => setFlipped(!isFlipped)}>
               <span key={card.id} className={`flashcard-inner ${isFlipped ? 'is-flipped' : ''}`}>
                 <span className="flashcard-face" aria-hidden={isFlipped}>
-                  <small>{lessons.find((l) => l.id === card.lesson)?.title}</small>
+                  <small>
+                    {lessons.find((l) => l.id === card.lesson)?.title}
+                    {forgotten.includes(card.id) && '. You forgot this one, try again'}
+                  </small>
                   <span className="display flashcard-question">{card.question}</span>
                   <small>Say your answer, then flip the card</small>
                 </span>
@@ -84,11 +109,17 @@ export default function Flashcards({ cards, lessons }: Props) {
           <div className="flashcard-actions">
             {isFlipped ? (
               <>
-                <button className="again" onClick={() => show([...pile.slice(1), card])}>
-                  Show me again later
+                <button className="again" onClick={keep}>
+                  <span>
+                    I forgot
+                    <small>Ask me again soon</small>
+                  </span>
                 </button>
-                <button className="knew" onClick={() => show(pile.slice(1))}>
-                  I knew it
+                <button className="knew" onClick={remove}>
+                  <span>
+                    I knew it
+                    <small>Remove this card</small>
+                  </span>
                 </button>
               </>
             ) : (
@@ -97,6 +128,9 @@ export default function Flashcards({ cards, lessons }: Props) {
               </button>
             )}
           </div>
+          <p className="flashcard-note" aria-live="polite">
+            {note}
+          </p>
         </>
       ) : (
         <div className="panel practice-result">
