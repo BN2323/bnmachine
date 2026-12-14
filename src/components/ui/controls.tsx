@@ -97,9 +97,9 @@ export function Select<T extends string>({
   onChange,
 }: {
   label: string;
-  options: readonly Option<T>[];
+  options: readonly Option<NoInfer<T>>[];
   value: T;
-  onChange: (value: T) => void;
+  onChange: (value: NoInfer<T>) => void;
 }) {
   return (
     <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value as T)}>
