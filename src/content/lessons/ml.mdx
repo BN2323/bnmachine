@@ -1,0 +1,58 @@
+---
+order: 2
+title: "What machine learning is"
+shortTitle: "ML basics"
+minutes: 20
+priority: false
+summary: "Letting a computer work out the rules from examples."
+idea: "Normally a programmer writes the rules. In machine learning we show the computer many examples, and it works out the rules itself."
+analogy: "You never learned a formula for recognising a mango. You saw lots of mangoes. Machine learning works the same way."
+goals:
+  - "State Mitchell’s definition using E, T and P"
+  - "Choose the right type of learning for a problem"
+  - "List the eight steps of the life cycle"
+tryThis: "Give the computer more labelled examples and watch its accuracy change. Nobody tells it the rule."
+---
+
+## What it is, and why we use it
+
+**Machine learning** is a subset of AI that develops algorithms which let computers solve problems by learning from past experience (data). It uses computer science and statistics to build mathematical predictive models.
+
+- **Arthur Samuel (1959):** the field of study that gives computers the ability to learn without being explicitly programmed.
+- **Tom Mitchell (1998):** a program learns from experience **E** with respect to task **T** and performance measure **P**, if its performance on T, measured by P, improves with E.
+- **Spam example:** T = classify emails as spam or not. E = watching you label emails. P = the fraction classified correctly.
+
+**Why use it?** A rectangle’s area has a known formula, so you just code it. Weather, sales or house prices do not. ML learns the predictive function f in y = f(x) from examples, which makes it data-driven and scalable.
+
+## The types of learning
+
+| Type | Data | Goal | Examples |
+| --- | --- | --- | --- |
+| Supervised | Labelled (input, output) pairs | Learn the map from x to y | Price prediction, spam filter |
+| Unsupervised | No labels | Find structure or groups | Customer segmentation, dimensionality reduction |
+| Semi-supervised | Few labelled, many unlabelled | Improve training when labels are costly | Large image sets with few labels |
+| Reinforcement | Rewards and penalties | Maximise total reward | Chess, learning to walk |
+
+| Supervised task | Output | Examples |
+| --- | --- | --- |
+| Regression | Continuous number | Stock price, health spending, house price |
+| Classification | Discrete category | Spam or not, iris species, digits |
+
+**Unsupervised tasks.** Clustering groups similar objects. Dimensionality reduction lowers the number of variables, by **feature selection** (keep some) or **feature extraction** (build new ones).
+
+## The machine learning life cycle
+
+1. **Problem definition:** turn the business problem into an ML task. Decide inputs, outputs, assumptions and constraints.
+2. **Data collection:** find sources, collect, label, integrate into one dataset.
+3. **Exploratory data analysis (EDA):** find patterns and anomalies, check assumptions, using statistics and graphs.
+4. **Data preprocessing:** clean, select and transform. Fix missing, duplicate, invalid, noisy and imbalanced data.
+5. **Training:** choose the algorithm and hyperparameters, define the objective function and optimiser, fit the model.
+6. **Evaluation:** test on new, unseen data with metrics that suit the task.
+7. **Deployment:** integrate the model into a real system such as a web or cloud service.
+8. **Monitoring:** check it in production, keep collecting data, improve the baseline.
+
+<WatchOut>
+
+The life cycle is a loop, not a line. Monitoring leads back to problem definition and new data.
+
+</WatchOut>

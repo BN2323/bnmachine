@@ -1,0 +1,164 @@
+[
+  {
+    "id": "data-1",
+    "lesson": "data",
+    "name": "z-score, standardisation",
+    "latex": "z = \\frac{x - \\text{mean}}{\\text{std}}"
+  },
+  {
+    "id": "data-2",
+    "lesson": "data",
+    "name": "Variance",
+    "latex": "\\text{var} = \\frac{1}{n} \\sum  (x - \\bar{x})^{2},\\quad \\text{std} = \\sqrt{\\text{var}}"
+  },
+  {
+    "id": "data-3",
+    "lesson": "data",
+    "name": "Min-max",
+    "latex": "\\frac{x - \\min }{\\max  - \\min }"
+  },
+  {
+    "id": "data-4",
+    "lesson": "data",
+    "name": "IQR fences",
+    "latex": "Q_1 - 1.5 \\text{IQR},\\quad Q_3 + 1.5 \\text{IQR}"
+  },
+  {
+    "id": "data-5",
+    "lesson": "data",
+    "name": "Pearson",
+    "latex": "r = \\frac{\\sum  (x - \\bar{x})(y - \\bar{y})}{\\sqrt{\\sum  (x - \\bar{x})^{2}} \\sqrt{\\sum  (y - \\bar{y})^{2}}}"
+  },
+  {
+    "id": "lin-1",
+    "lesson": "lin",
+    "name": "Linear model",
+    "latex": "\\hat{y} = wx + b"
+  },
+  {
+    "id": "lin-2",
+    "lesson": "lin",
+    "name": "Gradient descent",
+    "latex": "w = w - \\frac{\\eta }{n} \\sum  (\\hat{y} - y) x"
+  },
+  {
+    "id": "log-1",
+    "lesson": "log",
+    "name": "Sigmoid",
+    "latex": "\\frac{1}{1 + e^{-z}}"
+  },
+  {
+    "id": "log-2",
+    "lesson": "log",
+    "name": "Cross-entropy",
+    "latex": "-\\frac{1}{n} \\sum  [ y \\log  h + (1 - y) \\log (1 - h) ]"
+  },
+  {
+    "id": "log-3",
+    "lesson": "log",
+    "name": "Softmax",
+    "latex": "\\frac{e^{z_{i}}}{\\sum  e^{z_{j}}}"
+  },
+  {
+    "id": "eval-1",
+    "lesson": "eval",
+    "name": "Iterations per epoch",
+    "latex": "\\frac{\\text{examples}}{\\text{batch size}}"
+  },
+  {
+    "id": "eval-2",
+    "lesson": "eval",
+    "name": "MSE",
+    "latex": "\\frac{1}{N} \\sum  (y - \\hat{y})^{2}"
+  },
+  {
+    "id": "eval-3",
+    "lesson": "eval",
+    "name": "MAE",
+    "latex": "\\frac{1}{N} \\sum  |y - \\hat{y}|"
+  },
+  {
+    "id": "eval-4",
+    "lesson": "eval",
+    "name": "R squared",
+    "latex": "1 - \\frac{\\sum  (y - \\hat{y})^{2}}{\\sum  (y - \\bar{y})^{2}}"
+  },
+  {
+    "id": "eval-5",
+    "lesson": "eval",
+    "name": "Accuracy",
+    "latex": "\\frac{\\text{TP} + \\text{TN}}{\\text{all}}"
+  },
+  {
+    "id": "eval-6",
+    "lesson": "eval",
+    "name": "Precision",
+    "latex": "\\frac{\\text{TP}}{\\text{TP} + \\text{FP}}"
+  },
+  {
+    "id": "eval-7",
+    "lesson": "eval",
+    "name": "Recall",
+    "latex": "\\frac{\\text{TP}}{\\text{TP} + \\text{FN}}"
+  },
+  {
+    "id": "eval-8",
+    "lesson": "eval",
+    "name": "F1",
+    "latex": "\\frac{2PR}{P + R}"
+  },
+  {
+    "id": "tree-1",
+    "lesson": "tree",
+    "name": "Entropy",
+    "latex": "- \\sum  p \\log_{2} p"
+  },
+  {
+    "id": "tree-2",
+    "lesson": "tree",
+    "name": "Gini",
+    "latex": "1 - \\sum  p^{2}"
+  },
+  {
+    "id": "clus-1",
+    "lesson": "clus",
+    "name": "Euclidean",
+    "latex": "\\sqrt{\\Delta x^{2} + \\Delta y^{2}}"
+  },
+  {
+    "id": "clus-2",
+    "lesson": "clus",
+    "name": "Manhattan",
+    "latex": "|\\Delta x| + |\\Delta y|"
+  },
+  {
+    "id": "clus-3",
+    "lesson": "clus",
+    "name": "Cosine",
+    "latex": "\\frac{a \\cdot  b}{\\|a\\| \\|b\\|}"
+  },
+  {
+    "id": "clus-4",
+    "lesson": "clus",
+    "name": "WCSS",
+    "latex": "\\sum  \\sum  (x - \\text{centroid})^{2}"
+  },
+  {
+    "id": "nn-1",
+    "lesson": "nn",
+    "name": "Neuron",
+    "latex": "y = \\text{activation}(\\sum  wx + b)"
+  },
+  {
+    "id": "nn-2",
+    "lesson": "nn",
+    "name": "Tanh",
+    "latex": "\\frac{e^{z} - e^{-z}}{e^{z} + e^{-z}}"
+  },
+  {
+    "id": "nn-3",
+    "lesson": "nn",
+    "name": "ReLU",
+    "latex": "\\max (0, z)"
+  }
+]

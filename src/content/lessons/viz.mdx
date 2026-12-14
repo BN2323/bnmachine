@@ -1,0 +1,73 @@
+---
+order: 4
+title: "Data visualisation"
+shortTitle: "Charts"
+minutes: 15
+priority: false
+summary: "Choosing the chart that shows the story."
+idea: "A table of numbers hides its story. The right chart lets someone see that story in a second, and the wrong one hides it again."
+analogy: "Finding one red umbrella in a crowd of black ones takes no effort. Good charts use that power on purpose."
+goals:
+  - "Name the features that eyes notice instantly"
+  - "Match a question to the right chart"
+  - "Describe what a chart shows, in words"
+tryThis: "Test how fast your eyes find a colour, then match a question to its chart."
+---
+
+## How people see a chart
+
+The goal is to **convey information**. Vision is the best channel: people think visually, pictures extend memory and cognition, and sight is the highest-bandwidth sense.
+
+**Pre-attentive perception:** some features are spotted in constant time, however many distractors there are. The four properties are **colour, form** (orientation, shape, size), **spatial position** and **movement**.
+
+| Gestalt principle | Meaning |
+| --- | --- |
+| Emergence | The whole is greater than the sum of its parts |
+| Reification | The mind fills in information that is not drawn |
+| Multistability | An ambiguous image has several readings, but never two at once |
+| Invariance | Objects are recognised despite rotation, scale or lighting |
+
+**Anscombe’s quartet (1973):** four datasets with nearly identical summary statistics but very different graphs. Lesson: always plot your data.
+
+## Choosing a chart
+
+**Data tables:** attributes (dimensions) are columns, items (observations) are rows. **Visual mapping:** each item becomes a mark, and its data attributes set the mark’s appearance. **Structured data** is numbers and values; **unstructured data** is text, audio and video.
+
+| Chart | Use it for |
+| --- | --- |
+| Histogram | Distribution of numerical data in bins; height = frequency |
+| Bar chart | Comparing categories |
+| Grouped bar | Several series side by side in each category |
+| Stacked bar | Parts of a total in each category |
+| Pie chart | Proportions of one whole |
+| Line graph | Change along an ordered axis, often time |
+| Time series | A line graph specifically for time-related data |
+| Area chart | A line with shading, to stress magnitude over time |
+| Scatter plot | Relationship between two numerical variables |
+| Density plot | Smoothed distribution; depends on the smoothing chosen |
+| Box plot | Five-number summary and outliers |
+
+**Five-number summary:** minimum, Q1, median (Q2), Q3, maximum.
+
+| Analysis | Variables | Question |
+| --- | --- | --- |
+| Univariate | 1 | What does this variable look like? |
+| Bivariate | 2 | How are these two related? |
+| Multivariate | More than 2 | How do several interact? |
+
+## Storytelling with data
+
+**Storytelling with data**, six elements:
+
+1. **Context:** who is the audience, and what should they know or do?
+2. **The right type of visual.**
+3. **Declutter:** remove what uses brain power unnecessarily.
+4. **Focus attention** with size, colour and position.
+5. **Think like a designer:** form follows function.
+6. **Model visuals and tell a story.**
+
+<WatchOut>
+
+Histogram or bar chart? Histogram bars usually touch and show numeric intervals. Bar chart bars are separate and show categories.
+
+</WatchOut>

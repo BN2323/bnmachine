@@ -1,0 +1,522 @@
+[
+  {
+    "id": "ai-1",
+    "lesson": "ai",
+    "question": "Which view of AI do computer science researchers prefer?",
+    "options": [
+      "Thinking like humans",
+      "Acting like humans",
+      "Thinking rationally",
+      "Acting rationally"
+    ],
+    "answer": 3,
+    "explanation": "It is more general than the laws of thought and easier to develop scientifically."
+  },
+  {
+    "id": "ai-2",
+    "lesson": "ai",
+    "question": "An intelligent agent perceives its environment through",
+    "options": ["sensors", "effectors", "goals", "prior knowledge"],
+    "answer": 0,
+    "explanation": "Sensors observe. Effectors act."
+  },
+  {
+    "id": "ai-3",
+    "lesson": "ai",
+    "question": "Image restoration belongs to which field of AI?",
+    "options": [
+      "Expert systems",
+      "Planning and scheduling",
+      "Computer vision",
+      "Speech processing"
+    ],
+    "answer": 2,
+    "explanation": "Computer vision covers object recognition and image restoration."
+  },
+  {
+    "id": "ai-4",
+    "lesson": "ai",
+    "question": "A chess engine that can do nothing except play chess is an example of",
+    "options": [
+      "artificial general intelligence",
+      "artificial narrow intelligence",
+      "artificial super intelligence",
+      "none of these"
+    ],
+    "answer": 1,
+    "explanation": "Narrow AI handles one specific task."
+  },
+  {
+    "id": "ml-1",
+    "lesson": "ml",
+    "question": "Who defined ML as learning “without being explicitly programmed”?",
+    "options": ["Stuart Russell", "Francis Galton", "Arthur Samuel", "Tom Mitchell"],
+    "answer": 2,
+    "explanation": "Arthur Samuel, 1959."
+  },
+  {
+    "id": "ml-2",
+    "lesson": "ml",
+    "question": "In Mitchell’s definition, the fraction of emails classified correctly is the",
+    "options": ["label", "performance measure P", "task T", "experience E"],
+    "answer": 1,
+    "explanation": "T is classifying, E is watching labels, P is the fraction correct."
+  },
+  {
+    "id": "ml-3",
+    "lesson": "ml",
+    "question": "Predicting tomorrow’s temperature in °C is",
+    "options": ["clustering", "classification", "regression", "reinforcement learning"],
+    "answer": 2,
+    "explanation": "The output is a continuous number."
+  },
+  {
+    "id": "ml-4",
+    "lesson": "ml",
+    "question": "Grouping customers without predefined groups is",
+    "options": ["regression", "reinforcement learning", "clustering", "classification"],
+    "answer": 2,
+    "explanation": "There are no labels, so it is unsupervised clustering."
+  },
+  {
+    "id": "ml-5",
+    "lesson": "ml",
+    "question": "Semi-supervised learning is most useful when",
+    "options": [
+      "there is no data",
+      "the agent receives rewards",
+      "all data is labelled",
+      "labels are expensive to obtain"
+    ],
+    "answer": 3,
+    "explanation": "It uses a few labelled and many unlabelled examples."
+  },
+  {
+    "id": "ml-6",
+    "lesson": "ml",
+    "question": "Which step comes directly after data collection in the life cycle?",
+    "options": ["Exploratory data analysis", "Training", "Evaluation", "Deployment"],
+    "answer": 0,
+    "explanation": "Define, collect, explore, preprocess, train, evaluate, deploy, monitor."
+  },
+  {
+    "id": "data-1",
+    "lesson": "data",
+    "question": "Customer satisfaction (low, medium, high) is",
+    "options": ["nominal", "interval", "ordinal", "ratio"],
+    "answer": 2,
+    "explanation": "It has an order, but no measurable equal gaps."
+  },
+  {
+    "id": "data-2",
+    "lesson": "data",
+    "question": "Temperature in °C is interval, not ratio, because it has",
+    "options": ["no equal gaps", "no order", "no true zero", "no mean"],
+    "answer": 2,
+    "explanation": "0 °C does not mean an absence of temperature."
+  },
+  {
+    "id": "data-3",
+    "lesson": "data",
+    "question": "The best encoding for country names is",
+    "options": ["standardisation", "label encoding", "one-hot encoding", "min-max scaling"],
+    "answer": 2,
+    "explanation": "Countries have no natural order, so label encoding would invent one."
+  },
+  {
+    "id": "data-4",
+    "lesson": "data",
+    "question": "A missing categorical value is usually replaced with the",
+    "options": ["maximum", "mode", "median", "mean"],
+    "answer": 1,
+    "explanation": "Only the most frequent value makes sense for categories."
+  },
+  {
+    "id": "data-5",
+    "lesson": "data",
+    "question": "By the z-score rule, which is an outlier if mean = 50 and std = 10?",
+    "options": ["25", "45", "75", "85"],
+    "answer": 3,
+    "explanation": "z(85) = 3.5, which is above 3. z(25) = −2.5 and z(75) = 2.5."
+  },
+  {
+    "id": "data-6",
+    "lesson": "data",
+    "question": "SMOTE balances data by",
+    "options": [
+      "duplicating minority samples",
+      "deleting majority samples",
+      "creating synthetic minority samples",
+      "removing outliers"
+    ],
+    "answer": 2,
+    "explanation": "It interpolates new samples using k-nearest neighbours."
+  },
+  {
+    "id": "data-7",
+    "lesson": "data",
+    "question": "Min-max normalisation turns the largest value into",
+    "options": ["0", "1", "100", "the mean"],
+    "answer": 1,
+    "explanation": "(max − min) / (max − min) = 1."
+  },
+  {
+    "id": "data-8",
+    "lesson": "data",
+    "question": "A Pearson coefficient of −0.95 means",
+    "options": [
+      "a weak negative relationship",
+      "a strong negative linear relationship",
+      "a calculation error",
+      "no relationship"
+    ],
+    "answer": 1,
+    "explanation": "The sign gives direction, the size gives strength."
+  },
+  {
+    "id": "viz-1",
+    "lesson": "viz",
+    "question": "The best chart for the distribution of students’ ages is a",
+    "options": ["scatter plot", "histogram", "pie chart", "stacked bar chart"],
+    "answer": 1,
+    "explanation": "Age is numerical, and histograms show distributions."
+  },
+  {
+    "id": "viz-2",
+    "lesson": "viz",
+    "question": "Which chart shows the five-number summary?",
+    "options": ["Line graph", "Area chart", "Pie chart", "Box plot"],
+    "answer": 3,
+    "explanation": "Minimum, Q1, median, Q3, maximum."
+  },
+  {
+    "id": "viz-3",
+    "lesson": "viz",
+    "question": "“The whole is greater than the sum of its parts” describes",
+    "options": ["multistability", "invariance", "reification", "emergence"],
+    "answer": 3,
+    "explanation": "Emergence is perceiving the whole before its parts."
+  },
+  {
+    "id": "viz-4",
+    "lesson": "viz",
+    "question": "Which is NOT one of the four pre-attentive properties?",
+    "options": ["Movement", "Reading text", "Colour", "Spatial position"],
+    "answer": 1,
+    "explanation": "The four are colour, form, spatial position and movement."
+  },
+  {
+    "id": "viz-5",
+    "lesson": "viz",
+    "question": "Anscombe’s quartet teaches us to",
+    "options": ["always plot the data", "use pie charts", "standardise features", "avoid outliers"],
+    "answer": 0,
+    "explanation": "Similar statistics can hide very different shapes."
+  },
+  {
+    "id": "lin-1",
+    "lesson": "lin",
+    "question": "In y = wx + b, changing b",
+    "options": [
+      "changes the inputs",
+      "changes the learning rate",
+      "moves the line up or down",
+      "changes the slope"
+    ],
+    "answer": 2,
+    "explanation": "b is the bias (intercept). w is the slope."
+  },
+  {
+    "id": "lin-2",
+    "lesson": "lin",
+    "question": "The cost function for linear regression in this course is",
+    "options": ["mean squared error", "cross-entropy", "entropy", "WCSS"],
+    "answer": 0,
+    "explanation": "MSE averages the squared errors."
+  },
+  {
+    "id": "lin-3",
+    "lesson": "lin",
+    "question": "A learning rate that is too large makes gradient descent",
+    "options": ["overshoot and possibly diverge", "stop at once", "always exact", "slow but safe"],
+    "answer": 0,
+    "explanation": "Steps jump over the minimum."
+  },
+  {
+    "id": "lin-4",
+    "lesson": "lin",
+    "question": "Linear regression with three inputs is called",
+    "options": ["logistic", "univariate", "simple", "multiple"],
+    "answer": 3,
+    "explanation": "More than one input is multiple (multivariate) regression."
+  },
+  {
+    "id": "log-1",
+    "lesson": "log",
+    "question": "Logistic regression is used for",
+    "options": ["dimensionality reduction", "classification", "regression", "clustering"],
+    "answer": 1,
+    "explanation": "It predicts a class through a probability."
+  },
+  {
+    "id": "log-2",
+    "lesson": "log",
+    "question": "The sigmoid of 0 is",
+    "options": ["0", "0.5", "1", "undefined"],
+    "answer": 1,
+    "explanation": "1 / (1 + e⁰) = 1/2."
+  },
+  {
+    "id": "log-3",
+    "lesson": "log",
+    "question": "MSE is not used in logistic regression because it becomes",
+    "options": ["linear", "non-convex", "negative", "convex"],
+    "answer": 1,
+    "explanation": "Many local minima can trap gradient descent."
+  },
+  {
+    "id": "log-4",
+    "lesson": "log",
+    "question": "With outputs 0.20, 0.71 and 0.35 for classes 1 to 3, one vs. rest predicts",
+    "options": ["class 2", "class 1", "class 3", "no class"],
+    "answer": 0,
+    "explanation": "The most confident classifier wins."
+  },
+  {
+    "id": "log-5",
+    "lesson": "log",
+    "question": "Softmax outputs always",
+    "options": ["are negative", "equal 0 or 1", "exceed 1", "sum to 1"],
+    "answer": 3,
+    "explanation": "They form a probability distribution."
+  },
+  {
+    "id": "eval-1",
+    "lesson": "eval",
+    "question": "1,000 examples with batch size 50 need how many iterations per epoch?",
+    "options": ["20", "50", "200", "1,000"],
+    "answer": 0,
+    "explanation": "1000 / 50 = 20."
+  },
+  {
+    "id": "eval-2",
+    "lesson": "eval",
+    "question": "Which is a hyperparameter?",
+    "options": ["A bias", "The learning rate", "A weight", "The prediction"],
+    "answer": 1,
+    "explanation": "It is set before training, not learned."
+  },
+  {
+    "id": "eval-3",
+    "lesson": "eval",
+    "question": "Training error 2% and test error 30% suggests",
+    "options": ["overfitting", "underfitting", "high bias", "a perfect model"],
+    "answer": 0,
+    "explanation": "A large gap means the model memorised the training data."
+  },
+  {
+    "id": "eval-4",
+    "lesson": "eval",
+    "question": "The validation set is used to",
+    "options": [
+      "learn the weights",
+      "give the final test score",
+      "collect data",
+      "tune hyperparameters"
+    ],
+    "answer": 3,
+    "explanation": "The test set is kept for the final check."
+  },
+  {
+    "id": "eval-5",
+    "lesson": "eval",
+    "question": "In 10-fold cross-validation, each model trains on",
+    "options": ["100% of the data", "90% of the data", "50% of the data", "10% of the data"],
+    "answer": 1,
+    "explanation": "Nine of the ten parts are used for training."
+  },
+  {
+    "id": "eval-6",
+    "lesson": "eval",
+    "question": "For detecting a dangerous disease, the metric to prioritise is",
+    "options": ["MSE", "R²", "precision", "recall"],
+    "answer": 3,
+    "explanation": "A false negative means missing a sick patient."
+  },
+  {
+    "id": "eval-7",
+    "lesson": "eval",
+    "question": "R² = 0 means the model is",
+    "options": [
+      "as good as always predicting the mean",
+      "overfitting",
+      "perfect",
+      "worse than the mean"
+    ],
+    "answer": 0,
+    "explanation": "SS_res equals SS_tot."
+  },
+  {
+    "id": "eval-8",
+    "lesson": "eval",
+    "question": "Which does NOT help against overfitting?",
+    "options": [
+      "Adding many more features",
+      "Regularisation",
+      "Ensemble learning",
+      "Early stopping"
+    ],
+    "answer": 0,
+    "explanation": "More features increase complexity and the risk of overfitting."
+  },
+  {
+    "id": "tree-1",
+    "lesson": "tree",
+    "question": "A leaf node holds",
+    "options": ["a question", "the final class", "a learning rate", "the entire dataset"],
+    "answer": 1,
+    "explanation": "The root holds the whole dataset. Decision nodes ask questions."
+  },
+  {
+    "id": "tree-2",
+    "lesson": "tree",
+    "question": "The entropy of a completely pure group is",
+    "options": ["0", "0.5", "1", "14"],
+    "answer": 0,
+    "explanation": "No mixture means no uncertainty."
+  },
+  {
+    "id": "tree-3",
+    "lesson": "tree",
+    "question": "Random forest mainly reduces",
+    "options": ["the dataset", "bias", "variance", "the learning rate"],
+    "answer": 2,
+    "explanation": "Averaging many independent trees cancels individual mistakes."
+  },
+  {
+    "id": "tree-4",
+    "lesson": "tree",
+    "question": "In gradient boosting, each new tree is trained on",
+    "options": [
+      "a random copy of the rows only",
+      "the majority vote",
+      "the test set",
+      "the errors left by earlier trees"
+    ],
+    "answer": 3,
+    "explanation": "It fits the residuals, one tree after another."
+  },
+  {
+    "id": "tree-5",
+    "lesson": "tree",
+    "question": "Bootstrap sampling means sampling",
+    "options": [
+      "with replacement",
+      "only the minority class",
+      "only outliers",
+      "without replacement"
+    ],
+    "answer": 0,
+    "explanation": "The same row may be picked more than once."
+  },
+  {
+    "id": "clus-1",
+    "lesson": "clus",
+    "question": "A centroid is",
+    "options": [
+      "the number of clusters",
+      "the farthest point",
+      "the first point",
+      "the mean of the cluster’s points"
+    ],
+    "answer": 3,
+    "explanation": "K-means moves each centroid to the mean."
+  },
+  {
+    "id": "clus-2",
+    "lesson": "clus",
+    "question": "The elbow method chooses",
+    "options": [
+      "the learning rate",
+      "the number of clusters",
+      "the first centroid",
+      "the distance measure"
+    ],
+    "answer": 1,
+    "explanation": "Plot WCSS against k and find the bend."
+  },
+  {
+    "id": "clus-3",
+    "lesson": "clus",
+    "question": "Fuzzy c-means is an example of",
+    "options": ["hard clustering", "soft clustering", "classification", "hierarchical clustering"],
+    "answer": 1,
+    "explanation": "A point can belong to several clusters."
+  },
+  {
+    "id": "clus-4",
+    "lesson": "clus",
+    "question": "Agglomerative clustering is",
+    "options": ["top-down", "partitional", "supervised", "bottom-up"],
+    "answer": 3,
+    "explanation": "It starts with small clusters and merges them. Divisive is top-down."
+  },
+  {
+    "id": "clus-5",
+    "lesson": "clus",
+    "question": "The Manhattan distance between (0, 0) and (3, 4) is",
+    "options": ["5", "7", "12", "25"],
+    "answer": 1,
+    "explanation": "|3| + |4| = 7. Euclidean would be 5."
+  },
+  {
+    "id": "nn-1",
+    "lesson": "nn",
+    "question": "Without non-linear activation functions, a neural network is",
+    "options": [
+      "unable to add",
+      "faster and better",
+      "always overfitting",
+      "equivalent to a linear function"
+    ],
+    "answer": 3,
+    "explanation": "Stacked linear layers are still linear."
+  },
+  {
+    "id": "nn-2",
+    "lesson": "nn",
+    "question": "“Dying ReLU” means",
+    "options": [
+      "the network is too deep",
+      "outputs exceed 1",
+      "the loss is negative",
+      "the gradient becomes 0 and weights stop updating"
+    ],
+    "answer": 3,
+    "explanation": "For negative inputs, ReLU outputs 0 with gradient 0."
+  },
+  {
+    "id": "nn-3",
+    "lesson": "nn",
+    "question": "Softmax is normally used in the",
+    "options": ["every layer", "input layer", "output layer", "first hidden layer"],
+    "answer": 2,
+    "explanation": "It converts final scores into class probabilities."
+  },
+  {
+    "id": "nn-4",
+    "lesson": "nn",
+    "question": "Updating the weights after every single example is",
+    "options": ["backpropagation", "batch GD", "stochastic GD", "mini-batch GD"],
+    "answer": 2,
+    "explanation": "Batch waits for the whole set, mini-batch for a small group."
+  },
+  {
+    "id": "nn-5",
+    "lesson": "nn",
+    "question": "The output range of tanh is",
+    "options": ["0 to ∞", "0 to 1", "−1 to 1", "−∞ to ∞"],
+    "answer": 2,
+    "explanation": "Sigmoid is 0 to 1 and ReLU is 0 to ∞."
+  }
+]

@@ -1,0 +1,75 @@
+---
+order: 8
+title: "Trees and ensembles"
+shortTitle: "Trees"
+minutes: 15
+priority: false
+summary: "Asking one simple question after another, then voting."
+idea: "A decision tree asks one simple question after another until it reaches an answer. Many trees voting together usually beat one tree alone."
+analogy: "It is the guessing game “Twenty questions”. A good first question rules out as much as possible."
+goals:
+  - "Follow a tree from root to leaf"
+  - "Use entropy or Gini to pick the better question"
+  - "Compare a random forest with gradient boosting"
+tryThis: "Change the weather, mix the classes, then throw some darts."
+---
+
+## How a tree decides
+
+A **decision tree** is a flowchart of yes/no questions that ends in a label. Each split tests **one feature**. It handles non-linear data. The goal is **purity**: each final group should contain one class.
+
+| Part | Role |
+| --- | --- |
+| Root node | The entire dataset and the first question |
+| Decision node | Tests a feature |
+| Branch | An answer to the question |
+| Leaf | The final class |
+
+<Worked title="Play football?">
+
+1. Root: **Outlook**, because it gives the greatest initial purity over the 14 days.
+2. Overcast → **Yes** (100% pure).
+3. Sunny → check Humidity. High → No. Normal → Yes.
+4. Rainy → check Wind. Weak → Yes. Strong → No.
+
+</Worked>
+
+## Choosing a question
+
+**Choosing a split.** **Gini** and **entropy** score how mixed a group is. Both are 0 for a pure group. The tree chooses the question with the largest **information gain**: parent entropy minus the (weighted) child entropy.
+
+$$
+\text{Entropy} = - \sum  p \log_{2} p
+$$
+
+$$
+\text{Gini} = 1 - \sum  p^{2}
+$$
+
+<Worked title="Entropy of 9 yes and 5 no">
+
+1. p(yes) = 9/14 = 0.643, p(no) = 5/14 = 0.357.
+2. Entropy = −0.643 log₂ 0.643 − 0.357 log₂ 0.357 = 0.410 + 0.530 = **0.940**.
+3. Gini = 1 − (0.643² + 0.357²) = **0.459**.
+
+</Worked>
+
+<WatchOut>
+
+The slides name Gini and entropy but do not give these two formulas. They are standard, and included in case you are asked to calculate. The 9 and 5 split comes from the classic textbook version of the 14-day dataset.
+
+</WatchOut>
+
+## Many trees together
+
+**Overfitting trap:** too many questions memorise quirks instead of real rules. A single tree cannot minimise both bias and variance, so we combine many trees: **ensemble learning**, the wisdom of the crowd.
+
+| Compare | Random forest (bagging) | Gradient boosting |
+| --- | --- | --- |
+| Order | Parallel, independent trees | Sequential, dependent trees |
+| Mainly reduces | **Variance** | **Bias** |
+| Tree depth | Deep, fully grown | Shallow weak learners |
+| Combining | Equal majority vote | Weighted sum of corrections |
+
+- **Random forest:** (1) bootstrap, meaning random rows sampled with replacement; (2) random features, so trees differ; (3) majority vote.
+- **Gradient boosting:** (1) a simple weak tree; (2) the next tree fits the **residuals**, the remaining errors; (3) add the trees into a weighted sum.

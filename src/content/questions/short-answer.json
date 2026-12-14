@@ -1,0 +1,230 @@
+[
+  {
+    "id": "ai-1",
+    "lesson": "ai",
+    "question": "Define artificial intelligence.",
+    "answer": "The field of study that designs systems in which machines simulate or mimic human cognitive abilities."
+  },
+  {
+    "id": "ai-2",
+    "lesson": "ai",
+    "question": "What are the four views of AI?",
+    "answer": "Systems that think like humans, act like humans, think rationally, or act rationally."
+  },
+  {
+    "id": "ai-3",
+    "lesson": "ai",
+    "question": "What is an intelligent agent?",
+    "answer": "A system that perceives its environment through sensors and acts through effectors to achieve the best outcome, or the best expected outcome under uncertainty."
+  },
+  {
+    "id": "ml-1",
+    "lesson": "ml",
+    "question": "State Tom Mitchell’s definition of ML and apply it to spam filtering.",
+    "answer": "A program learns from experience E with respect to task T and performance P if its performance on T, measured by P, improves with E. T: classify emails. E: watching the user label emails. P: the fraction classified correctly."
+  },
+  {
+    "id": "ml-2",
+    "lesson": "ml",
+    "question": "Compare supervised and unsupervised learning.",
+    "answer": "Supervised learning uses labelled pairs to learn a mapping from input to output (regression, classification). Unsupervised learning has no labels and looks for structure (clustering, dimensionality reduction)."
+  },
+  {
+    "id": "ml-3",
+    "lesson": "ml",
+    "question": "What is the difference between regression and classification?",
+    "answer": "Regression predicts a continuous number, such as a house price. Classification predicts a discrete category, such as spam or not spam."
+  },
+  {
+    "id": "ml-4",
+    "lesson": "ml",
+    "question": "List the eight steps of the ML life cycle.",
+    "answer": "Problem definition, data collection, exploratory data analysis, data preprocessing, training, evaluation, deployment, monitoring. It then repeats."
+  },
+  {
+    "id": "ml-5",
+    "lesson": "ml",
+    "question": "Explain reinforcement learning with an example.",
+    "answer": "An agent interacts with an environment and gets rewards for right actions and penalties for wrong ones. It learns to maximise total reward. Example: learning to play chess."
+  },
+  {
+    "id": "data-1",
+    "lesson": "data",
+    "question": "Name the four data types and give an example of each.",
+    "answer": "Nominal: colour. Ordinal: satisfaction level. Interval: temperature in °C. Ratio: height."
+  },
+  {
+    "id": "data-2",
+    "lesson": "data",
+    "question": "How can missing values be handled?",
+    "answer": "Delete the records if the dataset is large enough. Otherwise impute: mean, median or mode for numbers, mode for categories. Remove a feature that is almost entirely missing (over 95%)."
+  },
+  {
+    "id": "data-3",
+    "lesson": "data",
+    "question": "Why is feature scaling needed?",
+    "answer": "Features with larger magnitudes would dominate distance calculations in KNN, k-means and PCA. Scaling also makes gradient descent converge faster."
+  },
+  {
+    "id": "data-4",
+    "lesson": "data",
+    "question": "Compare undersampling, oversampling and SMOTE.",
+    "answer": "Undersampling removes majority samples. Oversampling duplicates minority samples. SMOTE creates new synthetic minority samples with KNN, which helps avoid overfitting to copies."
+  },
+  {
+    "id": "data-5",
+    "lesson": "data",
+    "question": "When do you use label encoding and when one-hot encoding?",
+    "answer": "Label encoding when categories have a natural order (small, medium, large). One-hot encoding when they do not (countries)."
+  },
+  {
+    "id": "data-6",
+    "lesson": "data",
+    "question": "How does correlation help feature selection?",
+    "answer": "Two highly correlated inputs tend to have the same effect on the output, so one can be dropped."
+  },
+  {
+    "id": "viz-1",
+    "lesson": "viz",
+    "question": "How does a histogram differ from a bar chart?",
+    "answer": "A histogram shows the distribution of numerical data in bins, with touching bars. A bar chart compares separate categories."
+  },
+  {
+    "id": "viz-2",
+    "lesson": "viz",
+    "question": "Name and explain the four Gestalt principles.",
+    "answer": "Emergence: the whole is greater than its parts. Reification: the mind fills in missing information. Multistability: several readings, never at the same time. Invariance: objects are recognised despite transformations."
+  },
+  {
+    "id": "viz-3",
+    "lesson": "viz",
+    "question": "What are the six elements of storytelling with data?",
+    "answer": "Context, the right type of visual, decluttering, focusing attention, thinking like a designer, and modelling visuals to tell a story."
+  },
+  {
+    "id": "lin-1",
+    "lesson": "lin",
+    "question": "When is linear regression a good choice?",
+    "answer": "When the target is continuous and its relationship with the inputs is linear, or can be transformed into a linear one."
+  },
+  {
+    "id": "lin-2",
+    "lesson": "lin",
+    "question": "What is a cost function?",
+    "answer": "A function that compares all predictions with the actual values and returns one number for how wrong the model is. Training minimises it."
+  },
+  {
+    "id": "lin-3",
+    "lesson": "lin",
+    "question": "Describe the steps of gradient descent.",
+    "answer": "Initialise the parameters randomly, make predictions, compute the gradients, update each parameter by subtracting learning rate × gradient, and repeat until convergence."
+  },
+  {
+    "id": "lin-4",
+    "lesson": "lin",
+    "question": "What happens if the learning rate is too small or too large?",
+    "answer": "Too small: many updates, so training is slow. Too large: steps overshoot the minimum and may diverge."
+  },
+  {
+    "id": "log-1",
+    "lesson": "log",
+    "question": "Why is linear regression unsuitable for classification?",
+    "answer": "Its output is not bounded between 0 and 1, and outliers tilt the line, which moves the threshold and causes misclassification."
+  },
+  {
+    "id": "log-2",
+    "lesson": "log",
+    "question": "Why use cross-entropy instead of MSE in logistic regression?",
+    "answer": "With the sigmoid, MSE is non-convex with many local minima. Cross-entropy is convex, so gradient descent can reach the global minimum."
+  },
+  {
+    "id": "log-3",
+    "lesson": "log",
+    "question": "Explain one vs. rest.",
+    "answer": "Train one binary classifier per class, with that class as positive and all others as negative. Predict the class whose classifier gives the highest probability."
+  },
+  {
+    "id": "eval-1",
+    "lesson": "eval",
+    "question": "What is the difference between parameters and hyperparameters?",
+    "answer": "Parameters (weights, biases) are learned from training data. Hyperparameters (learning rate, batch size) are set before training and can be tuned."
+  },
+  {
+    "id": "eval-2",
+    "lesson": "eval",
+    "question": "Explain k-fold cross-validation and its advantage.",
+    "answer": "Split the data into k parts. Train on k − 1 and test on the remaining one, k times, with a different test part each time. Average the results. The estimate depends less on one lucky or unlucky split."
+  },
+  {
+    "id": "eval-3",
+    "lesson": "eval",
+    "question": "Define underfitting and overfitting, with one fix for each.",
+    "answer": "Underfitting: poor even on training data, because the model is too simple. Fix: add features or complexity. Overfitting: good on training data but poor on test data, because it memorises. Fix: regularisation, early stopping, fewer features or ensembles."
+  },
+  {
+    "id": "eval-4",
+    "lesson": "eval",
+    "question": "Explain the bias-variance trade-off.",
+    "answer": "Simple models have high bias and low variance. Complex models have low bias and high variance. Lowering one tends to raise the other, so we choose the complexity with the lowest total error."
+  },
+  {
+    "id": "eval-5",
+    "lesson": "eval",
+    "question": "Why can accuracy be misleading?",
+    "answer": "With imbalanced classes, always predicting the majority class gives high accuracy while missing every positive case. Use precision, recall and F1."
+  },
+  {
+    "id": "tree-1",
+    "lesson": "tree",
+    "question": "How does a decision tree choose a question?",
+    "answer": "It chooses the split that makes the purest groups, measured with Gini or entropy. The largest information gain wins."
+  },
+  {
+    "id": "tree-2",
+    "lesson": "tree",
+    "question": "Compare bagging and boosting.",
+    "answer": "Bagging (random forest) trains deep trees in parallel and uses a majority vote, mainly reducing variance. Boosting trains shallow trees in sequence, each correcting earlier errors, mainly reducing bias."
+  },
+  {
+    "id": "tree-3",
+    "lesson": "tree",
+    "question": "What two sources of randomness does a random forest use?",
+    "answer": "Random rows (bootstrap sampling with replacement) and random features. They make the trees different, so their errors cancel out."
+  },
+  {
+    "id": "clus-1",
+    "lesson": "clus",
+    "question": "State the steps of k-means.",
+    "answer": "Choose k, select k random centroids, assign each point to the closest centroid, recompute each centroid as the mean of its points, and repeat until assignments stop changing."
+  },
+  {
+    "id": "clus-2",
+    "lesson": "clus",
+    "question": "Give three limitations of k-means.",
+    "answer": "k must be set in advance, results depend on the initial centroids, and it is sensitive to outliers. It also fails on non-convex shapes and categorical data."
+  },
+  {
+    "id": "clus-3",
+    "lesson": "clus",
+    "question": "Explain the elbow method.",
+    "answer": "Run k-means for a range of k, plot WCSS against k, and choose the point where the sharp decrease levels off."
+  },
+  {
+    "id": "nn-1",
+    "lesson": "nn",
+    "question": "Map the parts of a brain neuron to an artificial neuron.",
+    "answer": "Dendrites are the inputs, synapses the weights, the soma the summation, the firing threshold the activation function, and the axon the output."
+  },
+  {
+    "id": "nn-2",
+    "lesson": "nn",
+    "question": "Explain backpropagation.",
+    "answer": "Forward phase: inputs pass through the network to give predictions, and the loss is computed. Backward phase: the loss is propagated from the output layer back to update the weights. This repeats until the loss converges."
+  },
+  {
+    "id": "nn-3",
+    "lesson": "nn",
+    "question": "Give three differences between ML and deep learning.",
+    "answer": "Deep learning needs more data, needs stronger hardware, and learns features by itself, while classical ML works on smaller data with hand-made features."
+  }
+]

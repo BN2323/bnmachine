@@ -1,0 +1,84 @@
+---
+order: 6
+title: "Logistic regression"
+shortTitle: "Logistic"
+minutes: 20
+priority: true
+summary: "Turning a line into a probability to answer yes or no."
+idea: "Despite its name, logistic regression answers yes-or-no questions. It squashes a straight line into an S-shape, so the answer is a probability between 0 and 1."
+analogy: "A doctor may say “there is an 80% chance it is flu”, then decide to treat it. First a probability, then a decision."
+goals:
+  - "Compute a sigmoid prediction and pick the class"
+  - "Explain why linear regression is the wrong tool here"
+  - "Explain why we use cross-entropy instead of MSE"
+tryThis: "Move the curve to make as few mistakes as you can, then let gradient descent try."
+---
+
+## From a line to a probability
+
+**Logistic regression** is a **classification** model despite its name. It estimates the probability that an observation belongs to class 1, then applies a threshold. It is mostly binary, but extends to several classes. Examples: spam, fraud, sentiment, digits.
+
+$$
+h(x) = g(wx) = \frac{1}{1 + e^{-wx}} = P(y = 1 | x, w)
+$$
+
+**Sigmoid (logistic) function:** S-shaped. It maps any real number to a value between 0 and 1, never exactly reaching either. At 0 it gives 0.5.
+
+**Decision boundary:** if h(x) ≥ 0.5 (so wx ≥ 0) predict class 1. If h(x) &lt; 0.5 (so wx &lt; 0) predict class 0.
+
+## Why not linear regression?
+
+**Why not linear regression?** Its output is not limited to 0 to 1, and it is sensitive to outliers: one extreme point tilts the line and moves the 0.5 crossing, so other points are misclassified.
+
+| Linear regression | Logistic regression |
+| --- | --- |
+| Continuous target | Discrete target |
+| Predicts the mean value of the target | Predicts the probability of a class |
+| Needs a linear relationship between input and output | Does not need that linear relationship |
+| Inputs can be correlated with each other | Inputs must not be correlated with each other |
+| Cost: MSE | Cost: cross-entropy |
+
+## The cost function
+
+**Why not MSE?** With the sigmoid, MSE becomes **non-convex** with many local minima, so gradient descent can get stuck. **Cross-entropy (negative log-likelihood)** is convex.
+
+$$
+J(w) = - \frac{1}{n} \sum  [ y \log  h(x) + (1 - y) \log (1 - h(x)) ]
+$$
+
+- If y = 1 the loss is −log h(x): predicting near 0 is punished heavily.
+- If y = 0 the loss is −log(1 − h(x)): predicting near 1 is punished heavily.
+- The update has the same form as linear regression. Only h(x) is different.
+
+<Worked title="Predict with a trained model">
+
+1. Let w = 0.8, b = −4, x = 6.
+2. z = 0.8 × 6 − 4 = 0.8.
+3. h = 1 / (1 + e^−0.8) = 1 / (1 + 0.449) = **0.69**.
+4. 0.69 ≥ 0.5, so predict **class 1**. If y = 1, the loss is −ln 0.69 = 0.37.
+
+</Worked>
+
+## More than two classes
+
+**One vs. rest:** train one binary classifier per class (that class is positive, the rest negative), then choose the most confident. Outputs 0.89, 0.10, 0.01 give class 1.
+
+**Softmax regression (multinomial):** handles several classes in one model. It computes a score per class and converts the scores into probabilities that sum to 1.
+
+$$
+\sigma (z_{i}) = \frac{e^{z_{i}}}{\sum  e^{z_{j}}}
+$$
+
+## Pros and cons
+
+| Pros | Cons |
+| --- | --- |
+| Easy to implement and interpret | Cannot handle a large number of output categories |
+| Cheap to compute | Vulnerable to overfitting |
+| Does not require feature scaling | Cannot solve non-linear data |
+
+<WatchOut>
+
+“Does not require scaling” means the model is still valid without it. Scaling still helps gradient descent converge faster.
+
+</WatchOut>

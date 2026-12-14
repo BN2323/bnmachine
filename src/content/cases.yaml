@@ -1,0 +1,442 @@
+# Exam-style cases. Each one gives a scenario, sometimes a graph, and a question to answer in words.
+# `points` are what a good answer mentions. `answer` is one way to write it.
+# All data here is made up for practice.
+
+- id: ai-taxi
+  lesson: ai
+  title: The self-driving taxi
+  scenario: A company tests a self-driving taxi in Phnom Penh. It uses cameras and GPS, and it controls the steering, the brakes and the horn.
+  question: Describe the taxi as an intelligent agent, and explain what "acting rationally" means for it.
+  points:
+    - 'Sensors: the cameras and GPS'
+    - 'Effectors: the steering, brakes and horn'
+    - 'A goal, such as bringing the passenger safely to the destination'
+    - 'Acting rationally means choosing the action with the best expected outcome, even when it is uncertain'
+  answer: The taxi is an intelligent agent because it perceives its environment through sensors (cameras and GPS) and acts on it through effectors (steering, brakes and horn). Its goal is to deliver the passenger safely. Acting rationally means it picks the action with the best expected outcome. For example, it slows down when it is unsure whether someone will cross, even though a human driver might not.
+
+- id: ai-chess
+  lesson: ai
+  title: The unbeatable chess program
+  scenario: A program beats every human chess champion. Your friend says, "So computers are now smarter than us at everything."
+  question: Which type of AI is this program? Explain to your friend why the claim is wrong.
+  points:
+    - 'It is narrow AI (ANI)'
+    - 'Narrow AI is good at one specific task only'
+    - 'General AI (AGI) would match human ability across any task'
+    - 'Being better than humans at chess does not make it super AI (ASI)'
+  answer: The program is narrow AI. It is excellent at one task, chess, but it cannot cook, drive or hold a conversation. Being smarter at everything would need at least general AI, which matches humans on any task, and super AI would go beyond us. Winning at chess shows neither.
+
+- id: ml-experience
+  lesson: ml
+  title: A spam filter that improves
+  scenario: A team trains a spam filter with more and more labelled emails. Each time, they measure its accuracy on the same set of new emails.
+  chart:
+    kind: lines
+    xLabel: Labelled emails used for training
+    yLabel: Accuracy on new emails (%)
+    x: ['100', '500', '1,000', '5,000', '10,000', '20,000']
+    yMin: 50
+    yMax: 100
+    series:
+      - name: Accuracy
+        values: [62, 74, 83, 91, 93, 93.5]
+  question: Explain this graph using Mitchell's definition of machine learning. Should the team pay for 20,000 more labels?
+  points:
+    - 'T, E and P: classify emails, the labelled emails, accuracy on new emails'
+    - 'Accuracy rises from 62% to 93.5% as experience grows, so the program is learning'
+    - 'The gain is large at first and then flattens'
+    - 'More labels are probably not worth the cost; better features or another model may help more'
+  answer: The task T is classifying emails, the experience E is the labelled emails, and the performance P is accuracy on new emails. P improves with E, from 62% to 93.5%, so by Mitchell's definition the program learns. The curve flattens, though. Going from 10,000 to 20,000 emails added only half a percentage point, so paying for more labels is unlikely to help much. The team should look at better features or a different model.
+
+- id: ml-shop
+  lesson: ml
+  title: The online shop
+  scenario: An online shop has two years of purchase records. The manager wants (1) to estimate how much each customer will spend next month, and (2) to discover what kinds of customers exist.
+  question: Choose a type of learning for each request and justify it. What should happen after the model is deployed?
+  points:
+    - 'Request 1 is supervised learning, because past spending gives the labels'
+    - 'It is regression, because money is a continuous number'
+    - 'Request 2 is unsupervised learning (clustering), because no customer types are given'
+    - 'After deployment, monitor the model and keep collecting data, because behaviour changes'
+  answer: Estimating spending is supervised learning, because past records give the correct answer for each customer. It is regression because the output is a continuous number. Discovering customer types is unsupervised learning, specifically clustering, because nobody has labelled the groups. After deployment the shop must monitor the model, collect new data and retrain, because customers change over time.
+
+- id: data-delivery
+  lesson: data
+  title: Delivery times
+  scenario: 'A restaurant recorded eight delivery times in minutes: 12, 15, 18, 20, 22, 24, 27 and 60.'
+  chart:
+    kind: box
+    xLabel: Delivery time (minutes)
+    range: [0, 66]
+    values: [12, 15, 18, 20, 22, 24, 27, 60]
+  question: Describe this box plot. Show that 60 is an outlier, and say what you would do about it.
+  points:
+    - 'The median is 21 minutes, and the middle half lies between 16.5 and 25.5'
+    - 'IQR = 25.5 − 16.5 = 9, so the upper fence is 25.5 + 1.5 × 9 = 39'
+    - '60 is above 39, so it is an outlier'
+    - 'Investigate the cause before removing it: it may be a typing error or a real late delivery'
+  answer: A typical delivery takes about 21 minutes (the median), and the middle half takes between 16.5 and 25.5 minutes. The IQR is 9, so the fences are 16.5 − 13.5 = 3 and 25.5 + 13.5 = 39. Since 60 is above 39, it is an outlier. I would first find out why. If it is a data entry error I would correct or remove it. If it really happened, I might keep it and use the median, which an outlier hardly affects.
+
+- id: data-fraud
+  lesson: data
+  title: The lazy fraud detector
+  scenario: A bank has 1,000 labelled transactions. Its first model says "genuine" every single time.
+  chart:
+    kind: bars
+    xLabel: Class
+    yLabel: Transactions
+    labels: ['Genuine', 'Fraud']
+    values: [950, 50]
+  question: What problem does the chart show? Work out the model's accuracy, explain why it misleads, and suggest a fix.
+  points:
+    - 'The data is imbalanced: 95% genuine and 5% fraud'
+    - 'Accuracy is 950 / 1000 = 95%, yet it finds no fraud, so recall is 0'
+    - 'Fix the data: undersampling, oversampling or SMOTE'
+    - 'Judge the model with recall, precision or F1 instead of accuracy'
+  answer: The classes are imbalanced, with 950 genuine transactions and only 50 frauds. Always answering "genuine" gives 95% accuracy but catches none of the frauds, so recall is 0 and the model is useless. The bank could balance the training data, for example with SMOTE, which creates artificial fraud examples. It should also judge the model with recall and F1 instead of accuracy.
+
+- id: viz-histogram
+  lesson: viz
+  title: Getting to campus
+  scenario: A survey asked 35 students how many minutes they need to reach campus.
+  chart:
+    kind: bars
+    touching: true
+    xLabel: Travel time (minutes)
+    yLabel: Number of students
+    labels: ['0–10', '10–20', '20–30', '30–40', '40–50', '50–60']
+    values: [4, 14, 9, 5, 2, 1]
+  question: Name this chart, describe the distribution, and say why a pie chart would be a worse choice.
+  points:
+    - 'It is a histogram: touching bars over numerical intervals'
+    - 'Most common: 10 to 20 minutes, with 14 students'
+    - 'It has a long tail to the right, with few students over 40 minutes'
+    - 'A pie chart shows parts of a whole, and would hide the order and shape of the times'
+  answer: This is a histogram, because the bars touch and each covers a range of a numerical variable. The most common travel time is 10 to 20 minutes (14 of 35 students). The distribution has a long tail to the right, and only 3 students need more than 40 minutes. A pie chart would hide the order of the intervals, so nobody could see this shape.
+
+- id: viz-curve
+  lesson: viz
+  title: Zero correlation?
+  scenario: An analyst computed Pearson r = 0 between temperature and electricity use and reported, "Temperature has no effect."
+  chart:
+    kind: scatter
+    xLabel: Outside temperature (°C)
+    yLabel: Electricity use (kWh)
+    xRange: [0, 40]
+    yRange: [0, 40]
+    points:
+      [
+        [5, 32.5],
+        [8, 24.4],
+        [11, 18.1],
+        [14, 13.6],
+        [17, 10.9],
+        [20, 10],
+        [23, 10.9],
+        [26, 13.6],
+        [29, 18.1],
+        [32, 24.4],
+        [35, 32.5],
+      ]
+  question: Do you agree with the analyst? Explain what the graph shows.
+  points:
+    - 'Disagree: there is a clear relationship'
+    - 'It is U-shaped: use is lowest near 20 °C and rises in both directions'
+    - 'Pearson only measures linear relationships, so the two sides cancel out'
+    - "Always plot the data, as Anscombe's quartet teaches"
+  answer: I disagree. The scatter plot shows a strong U-shaped relationship. Electricity use is lowest at about 20 °C and rises when it is colder (heating) or hotter (cooling). Pearson measures only straight-line relationships, so the falling half and the rising half cancel and give r = 0. This is the lesson of Anscombe's quartet. Plot the data before trusting a summary number.
+
+- id: lin-rates
+  lesson: lin
+  title: Three learning rates
+  scenario: The same linear regression was trained three times. Only the learning rate changed.
+  chart:
+    kind: lines
+    xLabel: Iteration
+    yLabel: Cost J
+    x: ['0', '1', '2', '3', '4', '5', '6', '7', '8']
+    yMin: 0
+    yMax: 120
+    series:
+      - name: Run A
+        values: [60, 58, 56, 54, 52.5, 51, 49.5, 48, 46.5]
+      - name: Run B
+        values: [60, 33, 19, 12, 8.5, 7, 6.3, 6.1, 6]
+      - name: Run C
+        values: [60, 66, 73, 80, 88, 96, 104, 112, 120]
+  question: Match each run to a learning rate that is too small, about right or too large. Explain how you can tell.
+  points:
+    - 'Run A is too small: the cost falls, but very slowly'
+    - 'Run B is about right: the cost falls quickly and levels off'
+    - 'Run C is too large: the cost rises, because the steps overshoot the minimum and diverge'
+    - "Recommend B's rate; lower C's rate and raise A's"
+  answer: Run A has a learning rate that is too small. Its cost drops only from 60 to 46.5 in eight iterations. Run B is about right, because the cost falls fast and settles near 6, so it has converged. Run C is too large. Each step jumps over the minimum, so the cost grows from 60 to 120 and the training diverges. I would use B's learning rate.
+
+- id: lin-house
+  lesson: lin
+  title: Pricing apartments
+  scenario: 'A model predicts apartment prices from size: price = 0.8 × size + 20, with price in thousands of dollars and size in m². The training apartments were between 30 and 90 m².'
+  chart:
+    kind: scatter
+    xLabel: Size (m²)
+    yLabel: Price (thousand $)
+    xRange: [0, 100]
+    yRange: [0, 120]
+    points:
+      [[30, 47], [38, 48], [45, 59], [52, 59], [60, 70], [68, 72], [75, 83], [83, 84], [90, 94]]
+    line: { w: 0.8, b: 20 }
+  question: Explain what 0.8 and 20 mean, predict the price of a 50 m² apartment, and say whether to use the model for a 400 m² villa.
+  points:
+    - 'The weight 0.8 means each extra m² adds about $800'
+    - 'The bias 20 is where the line meets the price axis; no real apartment has size 0'
+    - 'Prediction: 0.8 × 50 + 20 = 60, so $60,000'
+    - 'Do not use it for 400 m²: that is far outside the training range'
+  answer: The weight 0.8 means that each extra square metre adds about 0.8 thousand dollars, or $800. The bias 20 is where the line crosses the price axis. It positions the line and is not the price of a real apartment. For 50 m² the model predicts 0.8 × 50 + 20 = 60, so $60,000. I would not use it for a 400 m² villa, because it only saw sizes from 30 to 90 m² and the pattern may not continue.
+
+- id: log-curve
+  lesson: log
+  title: Will the student pass?
+  scenario: 'A logistic regression predicts the probability of passing from hours studied, using z = x − 5.'
+  chart:
+    kind: lines
+    smooth: true
+    xLabel: Hours studied
+    yLabel: Probability of passing
+    x: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+    yMin: 0
+    yMax: 1
+    series:
+      - name: Predicted probability
+        values: [0.007, 0.018, 0.047, 0.119, 0.269, 0.5, 0.731, 0.881, 0.953, 0.982, 0.993]
+  question: Describe the curve, find the decision boundary at threshold 0.5, and interpret the prediction for a student who studies 6 hours.
+  points:
+    - 'It is an S-shaped sigmoid curve that stays between 0 and 1'
+    - 'The boundary is at 5 hours, where z = 0 and the probability is 0.5'
+    - 'At 6 hours z = 1 and the probability is about 0.73, so predict pass'
+    - 'It is a probability and not a guarantee: about 27% of such students would be expected to fail'
+  answer: The curve is a sigmoid. It rises in an S-shape and always stays between 0 and 1. The decision boundary is at 5 hours, where z = 0 and the probability is exactly 0.5. For 6 hours, z = 1 and the probability is about 0.73. That is above 0.5, so the model predicts a pass. It is not certain, since about 27 in 100 such students would still be expected to fail.
+
+- id: log-loan
+  lesson: log
+  title: A probability of 1.3
+  scenario: A bank used linear regression to predict whether a loan will fail (1) or be repaid (0). For some customers it predicted 1.3, and for others −0.2. After one extremely rich customer was added, many other predictions changed.
+  question: Explain both problems and recommend a better model.
+  points:
+    - 'A probability must lie between 0 and 1, but a straight line has no limits'
+    - 'Linear regression is sensitive to outliers: one extreme point tilts the line and moves the 0.5 crossing'
+    - 'Recommend logistic regression, because the target is a category'
+    - 'The sigmoid keeps outputs between 0 and 1, and it is trained with cross-entropy'
+  answer: A straight line has no upper or lower limit, so it can give 1.3 or −0.2, and neither can be a probability. It is also sensitive to outliers. One extreme customer tilts the line and moves the point where it crosses 0.5, so other customers change class. The target is a category, so the bank should use logistic regression. Its sigmoid keeps every output between 0 and 1, and it is trained with cross-entropy.
+
+- id: eval-epochs
+  lesson: eval
+  title: When should training stop?
+  scenario: A model was trained for 10 epochs. After each epoch, the error was measured on the training set and on a validation set.
+  chart:
+    kind: lines
+    xLabel: Epoch
+    yLabel: Error
+    x: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+    yMin: 0
+    yMax: 0.6
+    series:
+      - name: Training error
+        values: [0.5, 0.38, 0.29, 0.22, 0.17, 0.13, 0.1, 0.07, 0.05, 0.04]
+      - name: Validation error
+        values: [0.52, 0.41, 0.33, 0.28, 0.25, 0.26, 0.29, 0.33, 0.37, 0.41]
+  question: Explain what happens before and after epoch 5. Which version of the model would you keep?
+  points:
+    - 'Until epoch 5 both errors fall, so the model is learning general patterns'
+    - 'After epoch 5 training error keeps falling while validation error rises'
+    - 'That growing gap is overfitting (high variance): it memorises the training data'
+    - 'Keep the epoch 5 model (early stopping); regularisation or more data also help'
+  answer: Up to epoch 5 both errors fall, so the model learns patterns that also work on new data. After that, training error continues down to 0.04 while validation error climbs from 0.25 to 0.41. The growing gap shows overfitting. The model has high variance and is memorising the training set. I would keep the version from epoch 5, which is called early stopping. Regularisation or more training data could also help.
+
+- id: eval-cancer
+  lesson: eval
+  title: The screening test
+  scenario: A model screens 1,000 patients for a serious disease. The hospital is proud of its 97% accuracy.
+  chart:
+    kind: confusion
+    tp: 30
+    fp: 10
+    fn: 20
+    tn: 940
+  question: Calculate accuracy, precision and recall. Is this model good enough for screening?
+  points:
+    - 'Accuracy = (30 + 940) / 1000 = 0.97'
+    - 'Precision = 30 / 40 = 0.75 and recall = 30 / 50 = 0.60'
+    - 'It misses 20 of the 50 sick patients, which is dangerous'
+    - 'Accuracy looks high only because most patients are healthy; recall matters most here, so lower the threshold'
+  answer: Accuracy is 970 / 1000 = 0.97, precision is 30 / 40 = 0.75 and recall is 30 / 50 = 0.60. Accuracy looks excellent only because 950 of the 1,000 patients are healthy. The model misses 20 of 50 sick patients, and in screening a missed patient is worse than a false alarm. Recall is therefore the key metric, and 0.60 is too low. I would lower the threshold to raise recall, and accept some more false alarms.
+
+- id: eval-learning-curve
+  lesson: eval
+  title: Would more data help?
+  scenario: A team plotted the error of its model for larger and larger training sets.
+  chart:
+    kind: lines
+    xLabel: Training examples
+    yLabel: Error
+    x: ['100', '200', '400', '800', '1,600', '3,200']
+    yMin: 0
+    yMax: 0.6
+    series:
+      - name: Training error
+        values: [0.18, 0.24, 0.28, 0.3, 0.31, 0.31]
+      - name: Test error
+        values: [0.52, 0.43, 0.37, 0.34, 0.33, 0.33]
+  question: What does this learning curve tell you? The team wants to buy more data. What do you advise?
+  points:
+    - 'The two errors have converged, at about 0.31 and 0.33'
+    - 'Both are high and close together, which means underfitting (high bias)'
+    - 'More data will not help much, because the curves are already flat'
+    - 'Advise a more complex model or better features'
+  answer: The training and test errors have met at about 0.31 and 0.33 and both are flat. Two high errors close together mean high bias, so the model is too simple and underfits. More data will hardly help because the curves have stopped changing. I would advise saving the money and trying a more complex model or better features.
+
+- id: tree-forest
+  lesson: tree
+  title: One tree or a forest?
+  scenario: A student compares a single deep decision tree with a random forest on the same data.
+  chart:
+    kind: groupedBars
+    yLabel: Accuracy (%)
+    labels: ['Single tree', 'Random forest']
+    yMax: 100
+    series:
+      - name: Training accuracy
+        values: [100, 99]
+      - name: Test accuracy
+        values: [71, 86]
+  question: Explain the difference between the two models, and why the forest does better on test data.
+  points:
+    - 'The single tree overfits: 100% on training but 71% on test'
+    - 'The forest has a smaller gap: 99% against 86%'
+    - 'A forest trains many different trees on random rows and random features, then takes a majority vote'
+    - 'Averaging many trees reduces variance'
+  answer: The single tree overfits. It scores 100% on training data but only 71% on test data, a gap of 29 points, because a deep tree memorises details. The random forest's gap is only 13 points. It trains many trees in parallel, each on random rows and random features, so they make different mistakes. Their majority vote cancels many of those mistakes. This reduces variance and raises test accuracy to 86%.
+
+- id: tree-split
+  lesson: tree
+  title: Which question first?
+  scenario: 'A node has 5 “yes” and 5 “no” examples. Question A splits it into (4 yes, 1 no) and (1 yes, 4 no). Question B splits it into (3 yes, 2 no) and (2 yes, 3 no).'
+  chart:
+    kind: bars
+    xLabel: Candidate question
+    yLabel: Information gain
+    labels: ['Question A', 'Question B']
+    values: [0.278, 0.029]
+  question: Which question should the tree ask first, and why?
+  points:
+    - 'The parent has entropy 1, the maximum, because it is half and half'
+    - 'Question A gives purer groups: 4 against 1 on each side'
+    - 'Information gain is parent entropy minus weighted child entropy: 0.278 against 0.029'
+    - 'Choose A, because it has the larger gain'
+  answer: The parent group is half yes and half no, so its entropy is 1, the most mixed it can be. Question A makes two much purer groups, each 4 against 1, with entropy 0.722, so its gain is 1 − 0.722 = 0.278. Question B leaves the groups almost as mixed, with entropy 0.971 and a gain of only 0.029. The tree asks question A first, because it has the larger information gain.
+
+- id: clus-elbow
+  lesson: clus
+  title: How many clusters?
+  scenario: A shop ran k-means on its customers with k from 1 to 7 and recorded the within-cluster sum of squares.
+  chart:
+    kind: lines
+    xLabel: Number of clusters k
+    yLabel: WCSS
+    x: ['1', '2', '3', '4', '5', '6', '7']
+    yMin: 0
+    yMax: 1000
+    series:
+      - name: WCSS
+        values: [1000, 520, 210, 170, 150, 138, 130]
+  question: Which k would you choose? Explain the method, and why you should not simply take the lowest WCSS.
+  points:
+    - 'Choose k = 3, the elbow'
+    - 'WCSS drops sharply up to 3 (1000, 520, 210) and only slowly afterwards'
+    - 'WCSS measures how far points are from their own centroid; smaller means tighter clusters'
+    - 'It keeps falling as k grows, reaching 0 when every point is its own cluster, so the lowest value is not useful'
+  answer: I would choose k = 3 with the elbow method. WCSS falls sharply from 1000 to 520 to 210, but the fourth cluster only lowers it to 170. The bend at 3 is the elbow. WCSS generally keeps falling as k grows, and would be 0 if every customer had their own cluster. The lowest WCSS would therefore give useless groups. The elbow balances tight clusters with a small number of them.
+
+- id: clus-segments
+  lesson: clus
+  title: Three kinds of customers
+  scenario: A coffee shop plotted its loyalty-card customers and wants to use the groups in its marketing.
+  chart:
+    kind: scatter
+    xLabel: Visits per month
+    yLabel: Average spend per visit ($)
+    xRange: [0, 30]
+    yRange: [0, 16]
+    points:
+      [
+        [2, 2.5],
+        [3, 3.4],
+        [4, 2.2],
+        [5, 3],
+        [3.5, 4],
+        [20, 3],
+        [22, 2.4],
+        [24, 3.6],
+        [26, 2.8],
+        [23, 4.2],
+        [4, 11],
+        [5, 13],
+        [6, 12],
+        [3, 12.4],
+        [7, 13.4],
+      ]
+  question: Describe the groups you see, suggest one action for each, and say why this is unsupervised learning.
+  points:
+    - 'Rare visitors who spend little (about 2 to 5 visits, $2 to $4)'
+    - 'Regulars who visit often but spend little each time (about 20 to 26 visits)'
+    - 'Rare visitors who spend a lot (about $11 to $13)'
+    - 'It is unsupervised because nobody labelled the groups; they come from similarity alone'
+  answer: There are three groups. The first visits rarely and spends little, so a welcome discount could bring them back. The second comes 20 to 26 times a month but spends only about $3, so the shop could offer snacks with the coffee. The third comes rarely but spends $11 to $13, so reminders or group offers may increase visits. It is unsupervised learning because no labels were given, and the groups come only from how close the points are.
+
+- id: nn-activation
+  lesson: nn
+  title: The missing activation
+  scenario: Two networks with the same layers learn to separate an inner circle of points from a ring around it. One uses ReLU, and the other has no activation function.
+  chart:
+    kind: lines
+    xLabel: Epoch
+    yLabel: Accuracy (%)
+    x: ['0', '50', '100', '150', '200', '250', '300']
+    yMin: 40
+    yMax: 100
+    series:
+      - name: ReLU
+        values: [50, 72, 86, 93, 97, 98, 99]
+      - name: No activation
+        values: [50, 58, 62, 64, 65, 65, 65]
+  question: Explain why the two curves end so far apart. Would adding more layers help the second network?
+  points:
+    - 'ReLU reaches 99%, while the other stops at 65%'
+    - 'Without a non-linear activation, the whole network is just a linear function'
+    - 'A straight boundary cannot separate a circle from a ring'
+    - 'More layers do not help, because linear layers combined are still linear'
+  answer: The ReLU network reaches 99% because its non-linear activation lets it bend the boundary around the inner circle. The other network is stuck at 65%. Without an activation function, all its layers together are only one linear function, so it can draw nothing but a straight boundary, and no straight line separates a circle from a ring. More layers would not help, because linear layers stacked together are still linear.
+
+- id: nn-choose
+  lesson: nn
+  title: Deep learning for everything?
+  scenario: A clinic has 300 patient records with 12 measurements each. Doctors must be able to explain every prediction. A colleague suggests a deep neural network.
+  chart:
+    kind: lines
+    xLabel: Amount of data
+    yLabel: Performance
+    hideY: true
+    x: ['Very small', 'Small', 'Medium', 'Large', 'Very large']
+    yMin: 0
+    yMax: 100
+    series:
+      - name: Deep learning
+        values: [20, 38, 62, 82, 95]
+      - name: Classic ML
+        values: [42, 58, 67, 71, 73]
+  question: Use the graph to advise the clinic. Name a better model and explain why.
+  points:
+    - 'With little data, classic ML performs better; deep learning wins only with a lot'
+    - '300 records is a very small dataset'
+    - 'Neural networks are hard to interpret, and the doctors need explanations'
+    - 'Suggest logistic regression or a decision tree, which are easy to explain and cheap to train'
+  answer: I would advise against a deep network. The graph shows that classic machine learning performs better with little data, and deep learning pulls ahead only when there is a lot. The clinic has just 300 records. Neural networks are also hard to interpret, while the doctors must explain each prediction. A decision tree or logistic regression fits better, because it works on small datasets, trains quickly and can be explained step by step.

@@ -1,0 +1,93 @@
+---
+order: 10
+title: "Neural networks"
+shortTitle: "Neural nets"
+minutes: 20
+priority: false
+summary: "Many small units that learn complicated shapes together."
+idea: "A neuron multiplies its inputs by weights, adds them up and decides how strongly to fire. Connect many of them and they can learn very complicated shapes."
+analogy: "A single vote decides little. Thousands of small votes, passed from layer to layer, can recognise a face."
+goals:
+  - "Compute the output of one neuron"
+  - "Explain why activation functions are needed"
+  - "Describe the forward and backward passes"
+tryThis: "Colour shows what the network believes at every spot. Try it with no activation function."
+---
+
+## Machine learning or deep learning?
+
+An **artificial neural network (ANN)** is a computing system inspired by, but not identical to, the brain. **Deep learning** uses ANNs with many hidden layers (deep neural networks).
+
+| Machine learning | Deep learning |
+| --- | --- |
+| Works on small datasets | Needs large datasets, and keeps improving with more |
+| Runs on low-end machines | Depends on high-end machines |
+| Humans extract the features | Learns the features itself |
+| Splits the problem into sub-tasks | Solves it end-to-end |
+| Less time to train | Longer to train |
+| Testing time may increase | Less time to test |
+
+## One neuron
+
+| Brain neuron | Artificial neuron |
+| --- | --- |
+| Dendrites receive signals | Inputs x |
+| Synapses connect neurons | Weights w |
+| Soma sums the signals | Σ weight × input + bias |
+| Fires above a threshold | Activation function |
+| Axon passes the signal on | Output y |
+
+$$
+y = \text{activation}(\text{bias} + \sum  \text{weight} \times  \text{input})
+$$
+
+## Activation functions
+
+An **activation function** is the gate that decides whether a neuron fires. Without a non-linear one, the whole network is just a linear function and cannot learn complex data.
+
+| Function | Formula | Range | Remember |
+| --- | --- | --- | --- |
+| Binary step | 1 if z ≥ 0, else 0 | 0 or 1 | No multi-class |
+| Sigmoid | 1 / (1 + e⁻ᶻ) | 0 to 1 | Binary output |
+| Tanh | (eᶻ − e⁻ᶻ) / (eᶻ + e⁻ᶻ) | −1 to 1 | Vanishing gradient, slow, expensive |
+| ReLU | max(0, z) | 0 to ∞ | Fast; dying ReLU problem |
+| Softmax | exp(zᵢ) / Σ exp(zⱼ) | 0 to 1, sums to 1 | Output layer only, multi-class |
+
+<Worked title="One neuron by hand">
+
+1. x = (2, 3), w = (0.5, −1), b = 1.
+2. z = 0.5×2 + (−1)×3 + 1 = −1.
+3. ReLU → max(0, −1) = **0**. Step → **0**. Sigmoid → 1 / (1 + e¹) = **0.27**. Tanh → **−0.76**.
+
+</Worked>
+
+## How a network learns
+
+- **Input layer** receives the data.
+- **Hidden layers** apply non-linear transformations. More layers, more complexity, more time.
+- **Output layer** gives the prediction.
+
+**Backpropagation** has two phases. **Forward:** data passes through to a prediction. **Backward:** the loss is sent back from the output layer to update the weights.
+
+1. Initialise weights and biases, often randomly.
+2. Pass examples forward to get predictions.
+3. Compare with the labels and compute the loss.
+4. Propagate the loss back to every parameter.
+5. Update the parameters to reduce the loss.
+6. Repeat from step 2 until the loss converges.
+
+| Gradient descent | Updates after |
+| --- | --- |
+| Batch | All training examples (once per epoch) |
+| Stochastic (SGD) | Each single example |
+| Mini-batch | Each small batch, so several times per epoch |
+
+## Strengths, limits and uses
+
+| Pros | Cons |
+| --- | --- |
+| Best-in-class performance | Needs a lot of data |
+| Less feature engineering | Expensive to compute |
+| End-to-end, finds patterns easily | Hard to interpret, weak theoretical foundation |
+
+**Applications in the lesson:** image colourisation, face generation from text, object recognition, speech recognition, machine translation.

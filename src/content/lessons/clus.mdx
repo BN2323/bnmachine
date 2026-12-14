@@ -1,0 +1,105 @@
+---
+order: 9
+title: "Clustering and k-means"
+shortTitle: "Clustering"
+minutes: 15
+priority: false
+summary: "Finding groups in data that nobody has labelled."
+idea: "Sometimes nobody has labelled the data. Clustering finds groups by itself, by putting similar things together."
+analogy: "Picture sorting a pile of laundry without instructions. You still end up with sensible piles."
+goals:
+  - "Run k-means by hand on a few numbers"
+  - "Use the elbow method to choose k"
+  - "Compute Euclidean and Manhattan distance"
+tryThis: "White crosses are centroids. Each move assigns the points, then shifts every cross to the middle of its group."
+---
+
+## What clustering is
+
+**Clustering** partitions unlabelled data into groups. Similarity is high **within** a group and low **between** groups: large between-cluster variation (BCV), small within-cluster variation (WCV).
+
+**Why unsupervised?** Data without labels is easier and cheaper to get, and sometimes the real patterns are unknown.
+
+- **As preprocessing:** extract an extra feature for supervised learning.
+- **To reduce data:** focus on one relevant group.
+- **To detect patterns:** customer segments, recommender systems, grouping documents.
+
+| Family | How it works | Members |
+| --- | --- | --- |
+| Partitional | Finds all clusters at once | K-means (hard), fuzzy c-means (soft) |
+| Hierarchical | Builds clusters from earlier clusters | Agglomerative (bottom-up), divisive (top-down) |
+
+**Hard clustering:** each point belongs to exactly one cluster. **Soft clustering:** a point can belong to several.
+
+## Measuring distance
+
+**Distance measures similarity:** small distance, high similarity.
+
+$$
+d_{\text{euclidean}} = \sqrt{(a_{x} - b_{x})^{2} + (a_{y} - b_{y})^{2}}
+$$
+
+$$
+d_{\text{manhattan}} = |a_{x} - b_{x}| + |a_{y} - b_{y}|
+$$
+
+$$
+\text{cosine} = \frac{a \cdot  b}{\|a\| \|b\|}
+$$
+
+<Worked title="Three distances for a = (1, 2), b = (4, 6)">
+
+1. Differences are 3 and 4.
+2. Euclidean = √(9 + 16) = **5**. Squared Euclidean = 25.
+3. Manhattan = 3 + 4 = **7**.
+4. Cosine = (1×4 + 2×6) / (√5 × √52) = 16 / 16.12 = **0.992**, so almost the same direction.
+
+</Worked>
+
+<WatchOut>
+
+The slide calls the cosine formula a distance. Strictly it is cosine **similarity**, and distance = 1 − similarity.
+
+</WatchOut>
+
+## K-means
+
+**K-means** is a simple, iterative, hard clustering algorithm that splits n observations into k clusters (k &lt; n). Each cluster is represented by its **centroid**, the mean of its points.
+
+1. Choose the number of clusters k.
+2. Select k random centroids.
+3. Assign each point to its closest centroid.
+4. Move each centroid to the mean of its points.
+5. Repeat steps 3 and 4 until nothing changes.
+
+<Worked title="K-means by hand, k = 2">
+
+1. Data: 1, 2, 3, 8, 9, 10. Start centroids at 1 and 2.
+2. Assign: \{1\} and \{2, 3, 8, 9, 10\}. New centroids: 1 and 6.4.
+3. Assign: \{1, 2, 3\} and \{8, 9, 10\}. New centroids: 2 and 9.
+4. Assign again: no change, so **stop**. WCSS = (1 + 0 + 1) + (1 + 0 + 1) = 4.
+
+</Worked>
+
+## Choosing k
+
+$$
+\text{WCSS} = \sum_{\text{clusters}} \sum_{\text{points}} (x - \text{centroid})^{2}
+$$
+
+**Elbow method:** run k-means for several k and plot WCSS (also called inertia). WCSS generally falls as k grows. Choose the **elbow**, where the sharp drop levels off.
+
+## Pros and cons
+
+| Pros | Cons |
+| --- | --- |
+| Simple to implement | k must be chosen manually |
+| Computationally efficient | Depends on the initial centroids |
+| Guaranteed to converge | Cannot handle categorical data |
+| Works on large datasets | Sensitive to outliers; poor on non-convex shapes |
+
+<WatchOut>
+
+Guaranteed to converge does not mean guaranteed to be best. It can settle on a poor solution if it starts badly.
+
+</WatchOut>

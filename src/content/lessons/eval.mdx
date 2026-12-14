@@ -1,0 +1,141 @@
+---
+order: 7
+title: "Training and evaluation"
+shortTitle: "Evaluation"
+minutes: 45
+priority: true
+summary: "Checking whether a model truly learned or only memorised."
+idea: "A model that remembers its training data perfectly may still fail on new data. Evaluation checks whether it truly learned."
+analogy: "A student who memorises last year’s answers gets full marks on that paper and fails the new one. That is overfitting."
+goals:
+  - "Tell underfitting from overfitting using two error values"
+  - "Compute MSE, MAE and R²"
+  - "Compute accuracy, precision, recall and F1 and say which one matters"
+tryThis: "One slider changes every metric. Find the threshold with the best F1."
+---
+
+## The language of training
+
+**Learning phase:** preprocess, train, evaluate, repeat until satisfied, producing the final model. **Prediction (inference) phase:** use the final model on new data, which must be preprocessed **in the same way**.
+
+| Term | Meaning |
+| --- | --- |
+| Epoch | The whole training set seen once |
+| Batch | The examples processed in one step |
+| Iteration | One batch step; examples ÷ batch size gives iterations per epoch |
+| Parameters | Weights and biases, learned from data |
+| Hyperparameters | Set before training: learning rate, batch size, dropout ratio, k |
+
+<Worked title="Batches">
+
+1. 30 examples, batch size 5: 30 / 5 = **6 iterations per epoch**.
+2. For 10 epochs: 6 × 10 = 60 iterations.
+
+</Worked>
+
+## Splitting the data
+
+| Split | Purpose |
+| --- | --- |
+| Training set | Learn the weights and biases |
+| Validation set (optional) | Tune hyperparameters, choose the best model |
+| Test set | Measure generalisation. Never used in learning. |
+
+**Drawback of one split:** the result changes with which rows land in the test set (high-variance estimate). The slides call this **selection bias**.
+
+**K-fold cross-validation:**
+
+1. Randomly partition the data into k equal parts.
+2. Use one part as test data and the other k − 1 as training data.
+3. Train and measure.
+4. Repeat k times with a different test part each time.
+5. Average the k results.
+
+**Leave-one-out** is k = n. To tune hyperparameters, run k-fold for each combination and keep the best average.
+
+## Underfitting and overfitting
+
+| Sign | Underfitting | Overfitting |
+| --- | --- | --- |
+| Training error | High | Low |
+| Test error | High | High |
+| Cause | High bias, model too simple | High variance, memorises the data |
+| Fix | More features, more complexity, enough data | Fewer features, regularisation, early stopping, ensembles |
+
+**Bias** is the gap between the average prediction and the correct value. **Variance** is how much predictions vary with the data. As complexity rises, bias falls and variance rises, so aim for the minimum total error in the middle.
+
+**Learning curve:** training and test error against the number of samples. If both have converged, more data will not help much. A big gap means high variance. Two high errors close together mean high bias.
+
+## Regression metrics
+
+**Regression metrics.** Smaller MSE and MAE are better. R² is the share of variance explained.
+
+$$
+\text{MSE} = \frac{1}{N} \sum  (y - \hat{y})^{2}
+$$
+
+$$
+\text{MAE} = \frac{1}{N} \sum  |y - \hat{y}|
+$$
+
+$$
+R^{2} = 1 - \frac{\text{SS}_{\text{res}}}{\text{SS}_{\text{tot}}} = 1 - \frac{\sum  (y - \hat{y})^{2}}{\sum  (y - \bar{y})^{2}}
+$$
+
+<Worked title="MSE, MAE and R² on one table">
+
+1. y: 41, 45, 49, 47, 44. ŷ: 43.6, 44.4, 45.2, 46, 46.8.
+2. Errors y − ŷ: −2.6, 0.6, 3.8, 1, −2.8.
+3. Squares: 6.76, 0.36, 14.44, 1, 7.84. Sum = 30.4. **MSE = 30.4 / 5 = 6.08.**
+4. Absolute: 2.6 + 0.6 + 3.8 + 1 + 2.8 = 10.8. **MAE = 10.8 / 5 = 2.16.**
+5. Mean of y = 45.2. SS_tot = 17.64 + 0.04 + 14.44 + 3.24 + 1.44 = 36.8.
+6. **R² = 1 − 30.4 / 36.8 = 0.1739.** The model explains only about 17% of the variance.
+
+</Worked>
+
+R² = 1 is perfect, 0 is no better than always predicting the mean, and negative is worse than that baseline.
+
+## Classification metrics
+
+| Confusion matrix | Actual yes | Actual no |
+| --- | --- | --- |
+| Predicted yes | True positive (TP) | False positive (FP) |
+| Predicted no | False negative (FN) | True negative (TN) |
+
+$$
+\text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}
+$$
+
+$$
+\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}
+$$
+
+$$
+\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}
+$$
+
+$$
+F1 = \frac{2 \times  \text{Precision} \times  \text{Recall}}{\text{Precision} + \text{Recall}}
+$$
+
+- **Precision:** of everything flagged positive, how much was right? Matters when false alarms are costly.
+- **Recall:** of all real positives, how many were found? Matters when missing one is costly.
+- **F1** balances the two (it is their harmonic mean) and suits imbalanced classes.
+
+<Worked title="Confusion matrix (the unsolved slide exercise)">
+
+1. TP = 45, FN = 20, FP = 5, TN = 30. Total 100.
+2. Accuracy = (45 + 30) / 100 = **0.75**.
+3. Precision = 45 / (45 + 5) = **0.90**.
+4. Recall = 45 / (45 + 20) = **0.692**.
+5. F1 = 2 × 0.90 × 0.692 / (0.90 + 0.692) = **0.783**.
+
+</Worked>
+
+<WatchOut>
+
+That exercise swaps the table: its rows are the actual class, not the predicted class. Always read the labels TP, FN, FP, TN, not the position.
+
+</WatchOut>
+
+**Accuracy can mislead.** With TP = 0, FP = 0, FN = 80, TN = 185, accuracy is 185 / 265 = 0.70, yet the model never finds a single spam email. Recall is 0.

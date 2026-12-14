@@ -1,0 +1,142 @@
+---
+order: 3
+title: "Data preprocessing"
+shortTitle: "Data"
+minutes: 35
+priority: true
+summary: "Cleaning, scaling and checking data before a model sees it."
+idea: "Real data is messy: gaps, typing mistakes, wild values and different scales. A model trained on bad data learns bad lessons, so we clean the data first."
+analogy: "It is like cooking. You wash and cut the vegetables before they go into the pan."
+goals:
+  - "Find outliers with z-scores and with IQR"
+  - "Scale a feature by min-max and by standardisation"
+  - "Choose an encoding, and explain a correlation"
+tryThis: "Break the data on purpose and see how outliers, correlation and scaling respond."
+---
+
+## Types of data
+
+| Type | Order | Equal gaps | True zero | Examples |
+| --- | --- | --- | --- | --- |
+| Nominal (categorical) | No | No | No | Gender, religion, colour, language |
+| Ordinal (categorical) | Yes | No | No | Grade, race rank, satisfaction |
+| Interval (numerical) | Yes | Yes | No | Temperature in °C, IQ score |
+| Ratio (numerical) | Yes | Yes | Yes | Length, height, weight, age |
+
+Count and mode work for all four types. Mean, adding and subtracting need interval or ratio. Multiplying and dividing need ratio.
+
+<WatchOut>
+
+The slide’s table does not tick median for ordinal data. Most textbooks say ordinal data does have a median. If asked to reproduce the course table, follow the slide.
+
+</WatchOut>
+
+**Independent variable (x):** the input, also called predictor or explanatory variable. **Dependent variable (y):** the output that changes as a result, also called response variable.
+
+## Cleaning and missing values
+
+**Data cleaning** identifies corrupt or inaccurate data and replaces, modifies or deletes it. The four problems to know are low variation, missing values, outliers and imbalance.
+
+- **Low variation:** drop variables with zero variance (only one value), because they have no predictive power. Standardise variables with different scales.
+- **Missing values** (NA, empty, ?, −99, null): delete the records if the dataset is large, or **impute**. Numbers: mean, median or mode. Categories: mode.
+- **Rule of thumb (Vishal Patel):** impute only if under 50% is missing. Remove a feature with over 95% missing.
+
+## Outliers
+
+**Outlier:** an observation an abnormal distance from the others. Causes: data entry, measurement or sampling errors, or natural novelty. Linear regression and k-means are sensitive to outliers.
+
+$$
+z = \frac{x - \text{mean}(x)}{\text{std}(x)}
+$$
+
+<Worked title="Outliers by z-score (mean 10, std 30)">
+
+1. Data: −120, 84, 66, −9, 200, 45, −1.
+2. z(−120) = (−120 − 10) / 30 = −4.33. z(200) = (200 − 10) / 30 = 6.33.
+3. The others are 2.47, 1.87, −0.63, 1.17 and −0.37.
+4. Keep values with −3 &lt; z &lt; 3. **Outliers: −120 and 200.** About 99.7% of normal data lies within ±3.
+
+</Worked>
+
+$$
+\text{IQR} = Q_3 - Q_1,\quad \text{ keep } x \text{ in } [Q_1 - 1.5 \times  \text{IQR},\quad Q_3 + 1.5 \times  \text{IQR}]
+$$
+
+<Worked title="Outliers by IQR">
+
+1. Sort: 10, 15, 20, 39, 44, 48, 55, 109.
+2. Median Q2 = (39 + 44) / 2 = 41.5.
+3. Lower half 10, 15, 20, 39 gives Q1 = 17.5. Upper half 44, 48, 55, 109 gives Q3 = 51.5.
+4. IQR = 51.5 − 17.5 = 34.
+5. Range = [17.5 − 51, 51.5 + 51] = [−33.5, 102.5].
+6. **Outlier: 109.**
+
+</Worked>
+
+<WatchOut>
+
+The final IQR slide labels the box “Q1 = −33.5”. That is the lower fence. Q1 is 17.5.
+
+</WatchOut>
+
+## Imbalanced data
+
+**Imbalanced data:** one class dominates, so the model favours the majority class.
+
+| Fix | What it does | Weakness |
+| --- | --- | --- |
+| Undersampling | Randomly drops majority samples | Loses information |
+| Oversampling | Duplicates minority samples | Can overfit the copies |
+| SMOTE | Creates artificial minority samples with k-nearest neighbours, to avoid that overfitting | Can create unrealistic points |
+
+## Feature scaling
+
+**Feature scaling** stops large-magnitude features from dominating. It matters for algorithms using Euclidean distance (KNN, k-means, PCA) and makes gradient descent converge faster.
+
+| Method | Result | Formula in words |
+| --- | --- | --- |
+| Standardisation | Mean 0, std 1 | Subtract the mean, divide by the std |
+| Min-max normalisation | All values between 0 and 1 | Subtract the min, divide by the range |
+
+$$
+x_{\text{new}} = \frac{x - \min (x)}{\max (x) - \min (x)}
+$$
+
+<Worked title="Min-max by hand">
+
+1. x: 39, 8, −12, 1, 0, −38, −37. Min = −38, max = 39, range = 77.
+2. 8 → (8 + 38) / 77 = 46 / 77 = **0.60**. −12 → 26 / 77 = 0.34.
+3. 39 → 1 and −38 → 0. The minimum always becomes 0 and the maximum 1.
+
+</Worked>
+
+<WatchOut>
+
+The slide cuts decimals off instead of rounding (0.59 and 0.33). On the standardisation slide, the stated means and stds (10, 30 and 200, 20) do not produce the printed z-scores, which were computed from the seven rows themselves. In the exam, use whatever mean and std the question gives.
+
+</WatchOut>
+
+## Encoding categories
+
+| Encoding | Use when | Example |
+| --- | --- | --- |
+| Label / ordinal | Categories have a natural order | small, medium, large → 0, 1, 2 |
+| One-hot | No natural order | Cambodia → [1,0,0], Thai → [0,1,0], Lao → [0,0,1] |
+| Binary, hashing | Named in the lesson without detail | Often used when there are many categories |
+
+## Correlation
+
+**Correlation** measures how close two variables are to a linear relationship. In **feature selection**, if two inputs are highly correlated you can drop one. Methods: Pearson, Spearman, chi-square test, ANOVA.
+
+$$
+r = \frac{\sum  (x - \bar{x})(y - \bar{y})}{\sqrt{\sum  (x - \bar{x})^{2}} \times  \sqrt{\sum  (y - \bar{y})^{2}}}
+$$
+
+<Worked title="Pearson: temperature and sales">
+
+1. x: 14.2, 16.4, 11.9, 15.2, 18.5 (mean 15.24). y: 215, 325, 185, 332, 406 (mean 292.6).
+2. Σ(x − $\bar{x}$)(y − $\bar{y}$) = 80.704 + 37.584 + 359.384 − 1.576 + 369.684 = 845.78.
+3. Σ(x − $\bar{x}$)² = 24.212. Σ(y − $\bar{y}$)² = 33061.2.
+4. r = 845.78 / √(24.212 × 33061.2) = **0.9453**. Strong positive linear relationship.
+
+</Worked>
