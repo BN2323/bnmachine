@@ -15,12 +15,10 @@ export default defineConfig({
   },
   // Paths are spelled out so that a stray tsconfig.json in a parent folder is never picked up.
   vite: {
+    tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)),
     resolve: {
       tsconfigPaths: false,
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-    },
-    build: {
-      rolldownOptions: { tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)) },
     },
   },
 });
