@@ -15,6 +15,6 @@ const questions = (await inCourseOrder(await getCollection('multipleChoice'))).m
     intro="Every answer comes with its reason. Wrong answers are saved, so you can retry only those."
   />
   <div class="wrap section">
-    <Quiz client:load questions={questions} lessons={await getLessonNames()} />
+    <Quiz client:load questions={questions} hasMenu lessons={await getLessonNames()} />
   </div>
 </Page>

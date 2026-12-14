@@ -40,7 +40,7 @@ const calculations = (await inCourseOrder(await getCollection('calculations'))).
       <h2>Calculation drills</h2>
       <p>Solve each one on paper first, then open the working.</p>
       {calculations.map((calculation) => (
-        <details>
+        <details class="drill">
           <summary>
             {calculation.title}. {calculation.question}
           </summary>

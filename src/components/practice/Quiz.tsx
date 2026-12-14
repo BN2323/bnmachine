@@ -1,7 +1,10 @@
-import { useState } from 'react';
-import { Select } from '@/components/ui/controls';
+import { useState, type CSSProperties } from 'react';
+import { Tokkae } from '@/components/Tokkae';
+import { Row, Select } from '@/components/ui/controls';
 import { useStored } from '@/hooks/useStored';
 import { plural } from '@/lib/format';
+import { lessonColor, type LessonName } from './lessonColor';
+import { ProgressBar } from './ProgressBar';
 
 export interface QuizQuestion {
   id: string;
@@ -14,14 +17,16 @@ export interface QuizQuestion {
 
 interface Props {
   questions: QuizQuestion[];
-  /** Give the lessons to show a filter and a "retry mistakes" button. */
-  lessons?: { id: string; title: string }[];
+  lessons: LessonName[];
+  /** Show the lesson menu and the "retry mistakes" button. */
+  hasMenu?: boolean;
 }
 
 const ALL = 'all';
 const MISTAKES = 'mistakes';
+const LETTERS = 'ABCDEF';
 
-export default function Quiz({ questions, lessons }: Props) {
+export default function Quiz({ questions, lessons, hasMenu = false }: Props) {
   const [mistakes, setMistakes] = useStored<string[]>('quiz-mistakes', []);
   const [filter, setFilter] = useState(ALL);
   const [deck, setDeck] = useState(questions);
@@ -45,23 +50,26 @@ export default function Quiz({ questions, lessons }: Props) {
   const question = deck[index];
 
   const pick = (option: number) => {
-    const isRight = option === question.answer;
+    const isCorrect = option === question.answer;
     setPicked(option);
-    if (isRight) setScore(score + 1);
+    if (isCorrect) setScore(score + 1);
     const others = mistakes.filter((id) => id !== question.id);
-    setMistakes(isRight ? others : [...others, question.id]);
+    setMistakes(isCorrect ? others : [...others, question.id]);
   };
 
-  const optionClass = (i: number) => {
-    if (picked === undefined) return undefined;
-    if (i === question.answer) return 'is-right';
-    return i === picked ? 'is-wrong' : undefined;
+  const isAnswered = picked !== undefined;
+  const isRight = isAnswered && picked === question?.answer;
+
+  const optionState = (i: number) => {
+    if (!isAnswered) return { mark: LETTERS[i] };
+    if (i === question.answer) return { mark: '✓', className: 'is-right' };
+    return i === picked ? { mark: '✕', className: 'is-wrong' } : { mark: LETTERS[i] };
   };
 
   return (
-    <div className="quiz">
-      {lessons && (
-        <div className="row">
+    <div className={`quiz ${hasMenu ? 'quiz--page' : ''}`}>
+      {hasMenu && (
+        <div className="practice-bar">
           <Select
             label="Lesson"
             value={filter}
@@ -79,60 +87,82 @@ export default function Quiz({ questions, lessons }: Props) {
       )}
 
       {question ? (
-        <>
-          <p>
-            Question {index + 1} of {deck.length}. Score {score}.
-          </p>
-          <p className="game-prompt">{question.question}</p>
-          <div className="choices choices--list">
-            {question.options.map((option, i) => (
-              <button
-                key={option}
-                className={optionClass(i)}
-                disabled={picked !== undefined}
-                onClick={() => pick(i)}
-              >
-                {option}
-              </button>
-            ))}
+        <div
+          className="quiz-card"
+          style={{ '--card': lessonColor(lessons, question.lesson) } as CSSProperties}
+        >
+          <header>
+            <div className="quiz-status">
+              <span>{lessons.find((l) => l.id === question.lesson)?.title}</span>
+              <span>
+                {index + 1} of {deck.length}, score {score}
+              </span>
+            </div>
+            <ProgressBar
+              value={index + (isAnswered ? 1 : 0)}
+              total={deck.length}
+              label="Questions answered"
+            />
+            <p className="display">{question.question}</p>
+          </header>
+          <div className="quiz-options">
+            {question.options.map((option, i) => {
+              const { mark, className } = optionState(i);
+              return (
+                <button
+                  key={option}
+                  className={className}
+                  disabled={isAnswered}
+                  onClick={() => pick(i)}
+                >
+                  <i aria-hidden>{mark}</i>
+                  {option}
+                </button>
+              );
+            })}
           </div>
-          <p aria-live="polite">
-            {picked !== undefined && (
-              <>
-                <b>{picked === question.answer ? 'Correct.' : 'Not this one.'}</b>{' '}
-                {question.explanation}
-              </>
+          <div aria-live="polite">
+            {isAnswered && (
+              <div className={`quiz-feedback ${isRight ? 'is-right' : ''}`}>
+                <Tokkae headOnly mood={isRight ? 'cheer' : 'think'} />
+                <p>
+                  <b>
+                    {isRight ? 'Correct!' : `The answer is “${question.options[question.answer]}”.`}
+                  </b>{' '}
+                  {question.explanation}
+                </p>
+                <button
+                  className="primary"
+                  onClick={() => {
+                    setIndex(index + 1);
+                    setPicked(undefined);
+                  }}
+                >
+                  {index + 1 === deck.length ? 'See my score' : 'Next question'}
+                </button>
+              </div>
             )}
-          </p>
-          {picked !== undefined && (
-            <button
-              className="primary game-next"
-              onClick={() => {
-                setIndex(index + 1);
-                setPicked(undefined);
-              }}
-            >
-              {index + 1 === deck.length ? 'See my score' : 'Next question'}
-            </button>
-          )}
-        </>
+          </div>
+        </div>
       ) : (
-        <>
-          <p className="game-prompt">
-            {score} of {deck.length}
-          </p>
-          <p>
-            {score === deck.length
-              ? 'Full marks.'
-              : `${plural(deck.length - score, 'question')} to look at again. The quiz page remembers them for you.`}
-          </p>
-          <button
-            className="primary game-next"
-            onClick={() => open(filter === MISTAKES ? ALL : filter)}
-          >
-            Start again
-          </button>
-        </>
+        <div className="quiz-card practice-result">
+          <Tokkae mood={score === deck.length ? 'cheer' : 'hello'} />
+          <div>
+            <p className="display">
+              {score} of {deck.length}
+            </p>
+            <p>
+              {score === deck.length
+                ? 'Full marks. Now explain one of these answers to a friend.'
+                : `${plural(deck.length - score, 'question')} to look at again. The quiz page remembers them for you.`}
+            </p>
+            <Row>
+              <button className="primary" onClick={() => open(filter === MISTAKES ? ALL : filter)}>
+                Start again
+              </button>
+            </Row>
+          </div>
+        </div>
       )}
     </div>
   );

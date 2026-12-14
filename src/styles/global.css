@@ -228,6 +228,10 @@ input[type='checkbox'] {
 .step-nav a {
   font-weight: 600;
 }
+.step-nav a[aria-current='step'] {
+  border-color: var(--series-1);
+  color: var(--series-1);
+}
 .step-nav a:hover {
   border-color: var(--series-2);
 }
@@ -793,39 +797,276 @@ textarea {
 .formulas p {
   margin: 0;
 }
-.quiz {
-  display: grid;
-  gap: 14px;
-  max-width: 760px;
+.practice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
 }
-.quiz p {
-  margin: 0;
+.practice-bar > span {
+  margin-left: auto;
+}
+.progress {
+  height: 14px;
+  overflow: hidden;
+  border: 2px solid var(--black);
+  border-radius: 99px;
+  background: #fff;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--black);
+  transition: width 0.35s ease-out;
+}
+.practice-result {
+  grid-column: auto;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding: 28px;
+}
+.practice-result svg {
+  width: 170px;
+}
+.practice-result > div {
+  flex: 1 1 260px;
+}
+.practice-result .display {
+  font-size: clamp(28px, 4vw, 40px);
+}
+.practice-result p {
+  margin: 0 0 14px;
+}
+
+/* Flashcards */
+.flashcards {
+  max-width: 720px;
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+}
+.flashcards .progress i {
+  background: var(--yellow);
+}
+.flashcard-stack {
+  position: relative;
+  margin: 92px 0 22px;
+  perspective: 1600px;
+}
+.flashcard-peek {
+  position: absolute;
+  right: 34px;
+  bottom: calc(100% - 34px);
+  width: 138px;
+}
+/* Two more cards lie under the top one */
+.flashcard-stack.has-more::before,
+.flashcard-stack.has-more::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--black);
+  border-radius: 22px;
+}
+.flashcard-stack.has-more::before {
+  background: var(--pink);
+  transform: translateY(13px) rotate(-2.2deg);
+}
+.flashcard-stack.has-more::after {
+  background: #fff;
+  transform: translateY(7px) rotate(1.3deg);
 }
 .flashcard {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  text-align: left;
+}
+.flashcard:hover {
+  background: none;
+}
+.flashcard-inner {
+  display: grid;
+  min-height: 330px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 270px;
-  margin-block: 14px;
-  padding: 26px;
-  border: 0;
-  text-align: left;
-  font-weight: 400;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border: 4px solid var(--black);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--black);
+  backface-visibility: hidden;
+}
+.flashcard-back {
+  background: #fff;
+  border-top: 20px solid var(--card);
+  box-shadow: inset 0 4px var(--black);
+  outline: 4px solid var(--black);
+  outline-offset: -4px;
+  transform: rotateY(180deg);
+}
+.flashcard-face small {
+  font-size: 15px;
+  font-weight: 600;
 }
 .flashcard-question {
-  font-size: clamp(23px, 3.4vw, 32px);
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.15;
 }
 .flashcard-answer {
-  font-size: 19px;
-  max-width: 62ch;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
 }
-.flashcard small {
-  font-size: 14px;
-  color: var(--ink-soft);
+.flashcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
+.flashcard-actions button {
+  flex: 1 1 200px;
+  justify-content: center;
+  min-height: 54px;
+  border-color: var(--black);
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--black);
+}
+.flashcard-actions .again {
+  background: #fff;
+}
+.flashcard-actions .knew {
+  background: var(--mint);
+}
+
+/* Quiz */
+.quiz {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+.quiz--page {
+  margin-inline: auto;
+}
+.quiz-card {
+  overflow: hidden;
+  border: 4px solid var(--black);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--black);
+}
+.quiz-card.practice-result {
+  display: flex;
+  background: var(--yellow);
+}
+.quiz-card header {
+  display: grid;
+  gap: 14px;
+  padding: 20px 26px 26px;
+  border-bottom: 4px solid var(--black);
+  background: var(--card);
+}
+.quiz-card header .display {
+  margin: 10px 0 0;
+  font-size: clamp(21px, 3vw, 28px);
+  line-height: 1.2;
+}
+.quiz-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.quiz-options {
+  display: grid;
+  gap: 10px;
+  padding: 22px 26px;
+}
+.quiz-options button {
+  gap: 14px;
+  min-height: 56px;
+  padding: 8px 16px 8px 8px;
+  border-color: var(--black);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--black);
+  text-align: left;
+}
+.quiz-options button:hover:enabled {
+  background: #e9ebff;
+}
+.quiz-options i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--card);
+  font: 400 17px/1 var(--font-display);
+}
+.quiz-options button.is-right,
+.quiz-options button.is-wrong {
+  opacity: 1;
+}
+.quiz-options .is-right {
+  background: var(--mint);
+}
+.quiz-options .is-wrong {
+  background: var(--coral);
+}
+.quiz-options .is-right i,
+.quiz-options .is-wrong i {
+  background: #fff;
+}
+.quiz-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 18px 26px;
+  border-top: 4px solid var(--black);
+  background: #ffe1da;
+}
+.quiz-feedback.is-right {
+  background: #d8f6ee;
+}
+.quiz-feedback svg {
+  width: 84px;
+  flex: none;
+}
+.quiz-feedback p {
+  flex: 1 1 260px;
+  margin: 0;
+}
+.quiz-card .primary,
+.practice-result .primary {
+  border-color: var(--black);
+  background: var(--black);
+  color: #fff;
+}
+
+/* Calculation drills and model answers */
 details {
   padding: 12px 0;
   border-top: 2px solid var(--ink);
@@ -890,7 +1131,28 @@ summary {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .flashcard-inner,
+  .progress i {
+    transition: none;
+  }
   html {
     scroll-behavior: auto;
   }
+}
+
+.drill {
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.drill[open] summary {
+  margin-bottom: 10px;
+}
+.drill ol {
+  margin: 0;
+  padding: 12px 14px 12px 2.1em;
+  border-radius: 8px;
+  background: var(--tint);
 }

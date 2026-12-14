@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { Tokkae } from '@/components/Tokkae';
 import { Row, Select } from '@/components/ui/controls';
 import { createRandom, shuffle } from '@/lib/random';
+import { lessonColor, type LessonName } from './lessonColor';
+import { ProgressBar } from './ProgressBar';
 
 export interface Flashcard {
   id: string;
@@ -11,58 +14,105 @@ export interface Flashcard {
 
 interface Props {
   cards: Flashcard[];
-  lessons: { id: string; title: string }[];
+  lessons: LessonName[];
 }
 
-export default function Flashcards({ cards, lessons }: Props) {
-  const [lesson, setLesson] = useState('all');
-  const [deck, setDeck] = useState(cards);
-  const [index, setIndex] = useState(0);
-  const [isFlipped, setFlipped] = useState(false);
-  const card = deck[index];
+const ALL = 'all';
 
-  const show = (nextDeck: Flashcard[], nextIndex: number) => {
-    setDeck(nextDeck);
-    setIndex((nextIndex + nextDeck.length) % nextDeck.length);
+/** Cards you know leave the pile. The others go to the bottom and come back later. */
+export default function Flashcards({ cards, lessons }: Props) {
+  const [lesson, setLesson] = useState(ALL);
+  const [pile, setPile] = useState(cards);
+  const [isFlipped, setFlipped] = useState(false);
+  const total = lesson === ALL ? cards.length : cards.filter((c) => c.lesson === lesson).length;
+  const known = total - pile.length;
+  const card = pile[0];
+
+  const show = (next: Flashcard[]) => {
+    setPile(next);
     setFlipped(false);
   };
+  const open = (next: string) => {
+    setLesson(next);
+    show(next === ALL ? cards : cards.filter((c) => c.lesson === next));
+  };
+  const shufflePile = () => show(shuffle(pile, createRandom(Math.floor(Math.random() * 1e9) + 1)));
 
   return (
-    <>
-      <Row>
+    <div className="flashcards">
+      <div className="practice-bar">
         <Select
           label="Lesson"
           value={lesson}
-          onChange={(next) => {
-            setLesson(next);
-            show(next === 'all' ? cards : cards.filter((c) => c.lesson === next), 0);
-          }}
+          onChange={open}
           options={[
-            { value: 'all', label: 'All lessons' },
+            { value: ALL, label: 'All lessons' },
             ...lessons.map((l) => ({ value: l.id, label: l.title })),
           ]}
         />
-        <button
-          onClick={() => show(shuffle(deck, createRandom(Math.floor(Math.random() * 1e9) + 1)), 0)}
-        >
+        <button onClick={shufflePile} disabled={pile.length < 2}>
           Shuffle
         </button>
-      </Row>
-      <button className="flashcard" aria-live="polite" onClick={() => setFlipped(!isFlipped)}>
-        <small>
-          Card {index + 1} of {deck.length}.{' '}
-          {isFlipped ? 'Answer' : 'Say your answer, then select the card'}
-        </small>
-        <span className={isFlipped ? 'flashcard-answer' : 'display flashcard-question'}>
-          {isFlipped ? card.answer : card.question}
+        <span>
+          <b>{known}</b> of {total} known
         </span>
-      </button>
-      <Row>
-        <button onClick={() => show(deck, index - 1)}>Previous</button>
-        <button className="primary" onClick={() => show(deck, index + 1)}>
-          Next card
-        </button>
-      </Row>
-    </>
+      </div>
+      <ProgressBar value={known} total={total} label="Cards you know" />
+
+      {card ? (
+        <>
+          <div
+            className={`flashcard-stack ${pile.length > 1 ? 'has-more' : ''}`}
+            style={{ '--card': lessonColor(lessons, card.lesson) } as CSSProperties}
+          >
+            <Tokkae headOnly className="flashcard-peek" mood={isFlipped ? 'cheer' : 'think'} />
+            <button className="flashcard" onClick={() => setFlipped(!isFlipped)}>
+              <span key={card.id} className={`flashcard-inner ${isFlipped ? 'is-flipped' : ''}`}>
+                <span className="flashcard-face" aria-hidden={isFlipped}>
+                  <small>{lessons.find((l) => l.id === card.lesson)?.title}</small>
+                  <span className="display flashcard-question">{card.question}</span>
+                  <small>Say your answer, then flip the card</small>
+                </span>
+                <span className="flashcard-face flashcard-back" aria-hidden={!isFlipped}>
+                  <small>Answer</small>
+                  <span className="flashcard-answer">{card.answer}</span>
+                  <small>How did you do?</small>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div className="flashcard-actions">
+            {isFlipped ? (
+              <>
+                <button className="again" onClick={() => show([...pile.slice(1), card])}>
+                  Show me again later
+                </button>
+                <button className="knew" onClick={() => show(pile.slice(1))}>
+                  I knew it
+                </button>
+              </>
+            ) : (
+              <button className="primary" onClick={() => setFlipped(true)}>
+                Flip the card
+              </button>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="panel practice-result">
+          <Tokkae mood="cheer" />
+          <div>
+            <p className="display">You know all {total}</p>
+            <p>The pile is empty. Try the quiz next, or start this pile again.</p>
+            <Row>
+              <a className="button primary" href="/quiz/">
+                Take the quiz
+              </a>
+              <button onClick={() => open(lesson)}>Start again</button>
+            </Row>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
