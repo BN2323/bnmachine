@@ -8,13 +8,15 @@ import CaseList from '@/components/cases/CasePractice';
 import LessonDemos from '@/components/LessonDemos.astro';
 import LessonGame from '@/components/LessonGame.astro';
 import LessonStep from '@/components/LessonStep.astro';
+import StepNav from '@/components/StepNav.astro';
 import Quiz from '@/components/practice/Quiz';
 import FinishLesson from '@/components/progress/FinishLesson';
 import Page from '@/layouts/Page.astro';
-import { bandFor, getLessons } from '@/lib/lessons';
+import { bandFor, getLessonNames, getLessons } from '@/lib/lessons';
 
 interface Props {
   lesson: CollectionEntry<'lessons'>;
+  previous?: CollectionEntry<'lessons'>;
   next?: CollectionEntry<'lessons'>;
   total: number;
 }
@@ -23,40 +25,21 @@ export async function getStaticPaths() {
   const lessons = await getLessons();
   return lessons.map((lesson, i) => ({
     params: { lesson: lesson.id },
-    props: { lesson, next: lessons[i + 1], total: lessons.length },
+    props: { lesson, previous: lessons[i - 1], next: lessons[i + 1], total: lessons.length },
   }));
 }
 
-const { lesson, next, total } = Astro.props;
+const { lesson, previous, next, total } = Astro.props;
 const { order, title, idea, analogy, goals, minutes, tryThis } = lesson.data;
 const { Content, headings } = await render(lesson);
 
 const belongsHere = (entry: { data: { lesson: string } }) => entry.data.lesson === lesson.id;
 const questions = (await getCollection('multipleChoice', belongsHere)).map((q) => q.data);
 const cases = (await getCollection('cases', belongsHere)).map((c) => c.data);
-
-const STEPS = [
-  ['idea', 'Idea'],
-  ['see', 'See it'],
-  ['learn', 'Learn it'],
-  ['play', 'Play it'],
-  ['explain', 'Explain it'],
-  ['check', 'Check it'],
-];
 ---
 
 <Page title={title} description={idea}>
-  <nav class="step-nav" aria-label="Steps in this lesson">
-    <ol>
-      {STEPS.map(([id, label], i) => (
-        <li>
-          <a href={`#${id}`}>
-            {i + 1}. {label}
-          </a>
-        </li>
-      ))}
-    </ol>
-  </nav>
+  <StepNav />
 
   <header id="idea" class={`band ${bandFor(order)}`}>
     <div class="wrap lesson-head">
@@ -138,7 +121,7 @@ const STEPS = [
     title="Check it"
     intro={`${questions.length} quick questions. Mistakes are saved on the quiz page, so you can retry them later.`}
   >
-    <Quiz client:visible questions={questions} />
+    <Quiz client:visible questions={questions} lessons={await getLessonNames()} />
   </LessonStep>
 
   <section class={`band ${bandFor(order)}`}>
@@ -147,6 +130,7 @@ const STEPS = [
         client:visible
         lesson={lesson.id}
         goals={goals}
+        previous={previous && { id: previous.id, title: previous.data.title }}
         next={next && { id: next.id, title: next.data.title }}
       />
     </div>

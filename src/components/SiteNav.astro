@@ -30,3 +30,15 @@ const isCurrent = (href: string) => href === path || (href === '/' && path.start
     </ul>
   </div>
 </nav>
+
+<script>
+  import { centreLink } from '@/lib/menuStrip';
+
+  const nav = document.querySelector('.site-nav');
+  const centreCurrent = () => {
+    const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current) centreLink(current);
+  };
+  centreCurrent();
+  document.fonts.ready.then(centreCurrent); // the widths change once the fonts arrive
+</script>

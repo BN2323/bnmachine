@@ -1,0 +1,47 @@
+---
+const STEPS = [
+  ['idea', 'Idea'],
+  ['see', 'See it'],
+  ['learn', 'Learn it'],
+  ['play', 'Play it'],
+  ['explain', 'Explain it'],
+  ['check', 'Check it'],
+];
+---
+
+<nav class="step-nav" aria-label="Steps in this lesson">
+  <ol>
+    {STEPS.map(([id, label], i) => (
+      <li>
+        <a href={`#${id}`}>
+          {i + 1}. {label}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  import { centreLink } from '@/lib/menuStrip';
+
+  // Marks the step being read, and keeps it in view on narrow screens.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.step-nav a')];
+  const steps = links.map((link) => document.querySelector<HTMLElement>(link.hash)!);
+  let current = -1;
+
+  const update = () => {
+    const readingLine = window.innerHeight * 0.35;
+    const next = Math.max(
+      0,
+      steps.findLastIndex((step) => step.getBoundingClientRect().top <= readingLine),
+    );
+    if (next === current) return;
+    links[current]?.removeAttribute('aria-current');
+    links[next].setAttribute('aria-current', 'step');
+    centreLink(links[next], current === -1 ? 'auto' : 'smooth');
+    current = next;
+  };
+
+  update();
+  addEventListener('scroll', update, { passive: true });
+</script>
