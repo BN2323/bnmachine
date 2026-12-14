@@ -3,109 +3,116 @@
     "id": "data-1",
     "lesson": "data",
     "title": "Z-score outliers",
-    "question": "Mean = 20, std = 4. Which of 12, 25, 33, 7 are outliers?",
+    "question": "The mean is $20$ and the std is $4$. Which of $12, 25, 33, 7$ are outliers?",
     "steps": [
-      "z = (x − 20) / 4.",
-      "12 → −2. 25 → 1.25. 33 → 3.25. 7 → −3.25.",
-      "Outliers have |z| > 3: **33 and 7**."
+      "$z = \\dfrac{x - 20}{4}$",
+      "$12 \\to -2$, $\\;25 \\to 1.25$, $\\;33 \\to 3.25$, $\\;7 \\to -3.25$",
+      "Outliers have $|z| > 3$: **33 and 7**."
     ]
   },
   {
     "id": "data-2",
     "lesson": "data",
     "title": "IQR outliers",
-    "question": "Find the outliers in 4, 7, 8, 10, 12, 13, 15, 40.",
+    "question": "Find the outliers in $4, 7, 8, 10, 12, 13, 15, 40$.",
     "steps": [
-      "Already sorted. Median = (10 + 12) / 2 = 11.",
-      "Q1 = (7 + 8) / 2 = 7.5. Q3 = (13 + 15) / 2 = 14.",
-      "IQR = 6.5. 1.5 × IQR = 9.75.",
-      "Range = [−2.25, 23.75]. **Outlier: 40.**"
+      "The data is already sorted. Median: $\\dfrac{10 + 12}{2} = 11$",
+      "$Q_1 = \\dfrac{7 + 8}{2} = 7.5$",
+      "$Q_3 = \\dfrac{13 + 15}{2} = 14$",
+      "$\\text{IQR} = 14 - 7.5 = 6.5$, so $1.5 \\times \\text{IQR} = 9.75$",
+      "Range: $[7.5 - 9.75,\\; 14 + 9.75] = [-2.25,\\; 23.75]$",
+      "**Outlier: 40.**"
     ]
   },
   {
     "id": "data-3",
     "lesson": "data",
     "title": "Scaling",
-    "question": "For x = 10, 20, 30, 50, apply min-max to 20, then standardise 20 using mean 27.5 and std 14.79.",
+    "question": "For $x = 10, 20, 30, 50$, apply min-max to $20$. Then standardise $20$ using mean $27.5$ and std $14.79$.",
     "steps": [
-      "Min-max: (20 − 10) / (50 − 10) = **0.25**.",
-      "Standardise: (20 − 27.5) / 14.79 = **−0.51**."
+      "Min-max: $\\dfrac{20 - 10}{50 - 10} \\result{0.25}$",
+      "Standardise: $\\dfrac{20 - 27.5}{14.79} \\result{-0.51}$"
     ]
   },
   {
     "id": "data-4",
     "lesson": "data",
     "title": "Pearson",
-    "question": "Find r for x = 1, 2, 3 and y = 2, 4, 5.",
+    "question": "Find $r$ for $x = 1, 2, 3$ and $y = 2, 4, 5$.",
     "steps": [
-      "x̄ = 2, ȳ = 11/3 = 3.667.",
-      "Deviations in x: −1, 0, 1. In y: −1.667, 0.333, 1.333.",
-      "Σ products = 1.667 + 0 + 1.333 = 3.",
-      "Σ(x − x̄)² = 2. Σ(y − ȳ)² = 2.778 + 0.111 + 1.778 = 4.667.",
-      "r = 3 / √(2 × 4.667) = 3 / 3.055 = **0.98**. Strong positive."
+      "$\\bar{x} = 2$ and $\\bar{y} = \\dfrac{11}{3} = 3.667$",
+      "Deviations in $x$: $-1, 0, 1$. In $y$: $-1.667, 0.333, 1.333$.",
+      "$\\sum (x - \\bar{x})(y - \\bar{y}) = 1.667 + 0 + 1.333 = 3$",
+      "$\\sum (x - \\bar{x})^2 = 2$",
+      "$\\sum (y - \\bar{y})^2 = 2.778 + 0.111 + 1.778 = 4.667$",
+      "$r = \\dfrac{3}{\\sqrt{2 \\times 4.667}} = \\dfrac{3}{3.055} \\result{0.98}$. Strong positive."
     ]
   },
   {
     "id": "lin-1",
     "lesson": "lin",
     "title": "Prediction and MSE",
-    "question": "Model ŷ = 2x + 1. Data: (1, 4), (2, 5), (3, 6). Find the MSE.",
+    "question": "The model is $\\hat{y} = 2x + 1$ and the data is $(1, 4), (2, 5), (3, 6)$. Find the MSE.",
     "steps": [
-      "Predictions: 3, 5, 7.",
-      "Errors y − ŷ: 1, 0, −1.",
-      "MSE = (1 + 0 + 1) / 3 = **0.667**."
+      "Predictions $\\hat{y}$: $3, 5, 7$.",
+      "Errors $y - \\hat{y}$: $1, 0, -1$.",
+      "$\\text{MSE} = \\dfrac{1 + 0 + 1}{3} \\result{0.667}$"
     ]
   },
   {
     "id": "lin-2",
     "lesson": "lin",
     "title": "Gradient descent step",
-    "question": "One point (2, 6). Start w = 1, b = 0, η = 0.1. Do one update with the course formula.",
+    "question": "There is one point, $(2, 6)$. Start with $w = 1$, $b = 0$ and $\\eta = 0.1$. Do one update with the course formula.",
     "steps": [
-      "ŷ = 1 × 2 + 0 = 2. Error ŷ − y = −4.",
-      "Gradient for w = −4 × 2 = −8. Gradient for b = −4.",
-      "w = 1 + 0.8 = **1.8**. b = 0 + 0.4 = **0.4**.",
-      "New ŷ = 4.0, closer to 6."
+      "$\\hat{y} = 1 \\times 2 + 0 = 2$, so the error is $\\hat{y} - y = -4$.",
+      "Gradient for $w$: $-4 \\times 2 = -8$. Gradient for $b$: $-4$.",
+      "$w = 1 - 0.1 \\times (-8) \\result{1.8}$ and $b = 0 - 0.1 \\times (-4) \\result{0.4}$",
+      "The new $\\hat{y}$ is $4.0$, closer to $6$."
     ]
   },
   {
     "id": "log-1",
     "lesson": "log",
     "title": "Sigmoid prediction",
-    "question": "w = 1.5, b = −3, x = 1. Find the probability and the class (threshold 0.5).",
+    "question": "With $w = 1.5$, $b = -3$ and $x = 1$, find the probability and the class (threshold $0.5$).",
     "steps": [
-      "z = 1.5 × 1 − 3 = −1.5.",
-      "h = 1 / (1 + e^1.5) = 1 / (1 + 4.482) = **0.18**.",
-      "0.18 < 0.5, so **class 0**."
+      "$z = 1.5 \\times 1 - 3 = -1.5$",
+      "$h = \\dfrac{1}{1 + e^{1.5}} = \\dfrac{1}{1 + 4.482} \\result{0.18}$",
+      "$0.18 < 0.5$, so **class 0**."
     ]
   },
   {
     "id": "log-2",
     "lesson": "log",
     "title": "Softmax",
-    "question": "Find the softmax of z = (2, 1, 0).",
+    "question": "Find the softmax of $z = (2, 1, 0)$.",
     "steps": [
-      "e² = 7.389, e¹ = 2.718, e⁰ = 1. Sum = 11.107.",
-      "Probabilities: **0.665, 0.245, 0.090**. They sum to 1, so predict class 1."
+      "$e^2 = 7.389$, $\\;e^1 = 2.718$, $\\;e^0 = 1$. The sum is $11.107$.",
+      "$\\dfrac{7.389}{11.107} \\result{0.665}$",
+      "$\\dfrac{2.718}{11.107} \\result{0.245}$",
+      "$\\dfrac{1}{11.107} \\result{0.090}$",
+      "They sum to $1$. The first is the largest, so predict class 1."
     ]
   },
   {
     "id": "eval-1",
     "lesson": "eval",
     "title": "Epochs and iterations",
-    "question": "2,400 training examples, batch size 32, 5 epochs. How many iterations in total?",
-    "steps": ["Per epoch: 2400 / 32 = 75.", "Total: 75 × 5 = **375**."]
+    "question": "There are 2,400 training examples, the batch size is 32, and you train for 5 epochs. How many iterations in total?",
+    "steps": ["Per epoch: $\\dfrac{2400}{32} = 75$", "Total: $75 \\times 5 \\result{375}$"]
   },
   {
     "id": "eval-2",
     "lesson": "eval",
     "title": "MSE, MAE, R²",
-    "question": "y = 3, 5, 7, 9 and ŷ = 2, 5, 8, 10. Find all three.",
+    "question": "With $y = 3, 5, 7, 9$ and $\\hat{y} = 2, 5, 8, 10$, find all three.",
     "steps": [
-      "Errors: 1, 0, −1, −1. Squares sum to 3. Absolutes sum to 3.",
-      "MSE = 3 / 4 = **0.75**. MAE = 3 / 4 = **0.75**.",
-      "ȳ = 6. SS_tot = 9 + 1 + 1 + 9 = 20.",
-      "R² = 1 − 3 / 20 = **0.85**."
+      "Errors: $1, 0, -1, -1$. Their squares sum to $3$, and so do their absolute values.",
+      "$\\text{MSE} = \\dfrac{3}{4} \\result{0.75}$",
+      "$\\text{MAE} = \\dfrac{3}{4} \\result{0.75}$",
+      "$\\bar{y} = 6$, so $SS_{\\text{tot}} = 9 + 1 + 1 + 9 = 20$",
+      "$R^2 = 1 - \\dfrac{3}{20} \\result{0.85}$"
     ]
   },
   {
@@ -114,10 +121,10 @@
     "title": "Confusion matrix",
     "question": "TP = 60, FP = 15, FN = 20, TN = 105. Find accuracy, precision, recall and F1.",
     "steps": [
-      "Total = 200. Accuracy = 165 / 200 = **0.825**.",
-      "Precision = 60 / 75 = **0.80**.",
-      "Recall = 60 / 80 = **0.75**.",
-      "F1 = 2 × 0.80 × 0.75 / 1.55 = **0.774**."
+      "The total is 200. $\\text{Accuracy} = \\dfrac{60 + 105}{200} = \\dfrac{165}{200} \\result{0.825}$",
+      "$\\text{Precision} = \\dfrac{60}{60 + 15} = \\dfrac{60}{75} \\result{0.80}$",
+      "$\\text{Recall} = \\dfrac{60}{60 + 20} = \\dfrac{60}{80} \\result{0.75}$",
+      "$F_1 = \\dfrac{2 \\times 0.80 \\times 0.75}{0.80 + 0.75} = \\dfrac{1.2}{1.55} \\result{0.774}$"
     ]
   },
   {
@@ -126,43 +133,46 @@
     "title": "Entropy and Gini",
     "question": "A node has 6 yes and 2 no. Find its entropy and Gini.",
     "steps": [
-      "p = 0.75 and 0.25.",
-      "Entropy = −0.75 log₂ 0.75 − 0.25 log₂ 0.25 = 0.311 + 0.5 = **0.811**.",
-      "Gini = 1 − (0.5625 + 0.0625) = **0.375**."
+      "$p(\\text{yes}) = \\dfrac{6}{8} = 0.75$",
+      "$p(\\text{no}) = \\dfrac{2}{8} = 0.25$",
+      "$\\text{Entropy} = -0.75 \\log_2 0.75 - 0.25 \\log_2 0.25 = 0.311 + 0.5 \\result{0.811}$",
+      "$\\text{Gini} = 1 - (0.5625 + 0.0625) \\result{0.375}$"
     ]
   },
   {
     "id": "clus-1",
     "lesson": "clus",
     "title": "Distances",
-    "question": "a = (2, 1), b = (5, 5). Find the Euclidean, Manhattan and cosine values.",
+    "question": "For $a = (2, 1)$ and $b = (5, 5)$, find the Euclidean, Manhattan and cosine values.",
     "steps": [
-      "Differences: 3 and 4. Euclidean = **5**. Manhattan = **7**.",
-      "Dot product = 10 + 5 = 15. ‖a‖ = √5, ‖b‖ = √50.",
-      "Cosine = 15 / √250 = 15 / 15.81 = **0.949**."
+      "The differences are $3$ and $4$.",
+      "Euclidean: $\\sqrt{3^2 + 4^2} \\result{5}$. Manhattan: $3 + 4 \\result{7}$.",
+      "Dot product: $2 \\times 5 + 1 \\times 5 = 15$. Lengths: $\\|a\\| = \\sqrt{5}$ and $\\|b\\| = \\sqrt{50}$.",
+      "Cosine: $\\dfrac{15}{\\sqrt{5} \\times \\sqrt{50}} = \\dfrac{15}{15.81} \\result{0.949}$"
     ]
   },
   {
     "id": "clus-2",
     "lesson": "clus",
     "title": "K-means",
-    "question": "Data 2, 4, 6, 20, 22, 24. Start centroids at 2 and 6, k = 2.",
+    "question": "The data is $2, 4, 6, 20, 22, 24$. Start the centroids at $2$ and $6$, with $k = 2$.",
     "steps": [
-      "Assign: 4 is equally far from both; send it to the first. {2, 4} and {6, 20, 22, 24}.",
-      "New centroids: 3 and 18.",
-      "Assign: 6 is closer to 3. {2, 4, 6} and {20, 22, 24}. New centroids: 4 and 22.",
-      "No change on the next pass, so **stop: centroids 4 and 22**. WCSS = 8 + 8 = 16."
+      "Assign: $4$ is equally far from both, so send it to the first. $\\{2, 4\\}$ and $\\{6, 20, 22, 24\\}$.",
+      "New centroids: $3$ and $18$.",
+      "Assign: $6$ is closer to $3$. $\\{2, 4, 6\\}$ and $\\{20, 22, 24\\}$. New centroids: $4$ and $22$.",
+      "Nothing changes on the next pass, so **stop: the centroids are 4 and 22**.",
+      "$\\text{WCSS} = 8 + 8 \\result{16}$"
     ]
   },
   {
     "id": "nn-1",
     "lesson": "nn",
     "title": "One neuron",
-    "question": "x = (1, 2), w = (0.4, 0.3), b = −0.5. Find the output with ReLU and with sigmoid.",
+    "question": "With $x = (1, 2)$, $w = (0.4, 0.3)$ and $b = -0.5$, find the output with ReLU and with sigmoid.",
     "steps": [
-      "z = 0.4 + 0.6 − 0.5 = 0.5.",
-      "ReLU = **0.5**.",
-      "Sigmoid = 1 / (1 + e^−0.5) = 1 / 1.6065 = **0.62**."
+      "$z = 0.4 \\times 1 + 0.3 \\times 2 - 0.5 = 0.5$",
+      "ReLU: $\\max(0, 0.5) \\result{0.5}$",
+      "Sigmoid: $\\dfrac{1}{1 + e^{-0.5}} = \\dfrac{1}{1.6065} \\result{0.62}$"
     ]
   }
 ]

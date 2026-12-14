@@ -51,31 +51,38 @@ $$
 
 <Worked title="Outliers by z-score (mean 10, std 30)">
 
-1. Data: −120, 84, 66, −9, 200, 45, −1.
-2. z(−120) = (−120 − 10) / 30 = −4.33. z(200) = (200 − 10) / 30 = 6.33.
-3. The others are 2.47, 1.87, −0.63, 1.17 and −0.37.
-4. Keep values with −3 &lt; z &lt; 3. **Outliers: −120 and 200.** About 99.7% of normal data lies within ±3.
+1. Data: $-120, 84, 66, -9, 200, 45, -1$.
+2. $z(-120) = \dfrac{-120 - 10}{30} = -4.33$
+3. $z(200) = \dfrac{200 - 10}{30} = 6.33$
+4. The others are $2.47$, $1.87$, $-0.63$, $1.17$ and $-0.37$.
+5. Keep values with $-3 < z < 3$. **Outliers: −120 and 200.** About 99.7% of normal data lies within $\pm 3$.
 
 </Worked>
 
 $$
-\text{IQR} = Q_3 - Q_1,\quad \text{ keep } x \text{ in } [Q_1 - 1.5 \times  \text{IQR},\quad Q_3 + 1.5 \times  \text{IQR}]
+\text{IQR} = Q_3 - Q_1
+$$
+
+Keep every $x$ that satisfies:
+
+$$
+Q_1 - 1.5\,\text{IQR} \le x \le Q_3 + 1.5\,\text{IQR}
 $$
 
 <Worked title="Outliers by IQR">
 
-1. Sort: 10, 15, 20, 39, 44, 48, 55, 109.
-2. Median Q2 = (39 + 44) / 2 = 41.5.
-3. Lower half 10, 15, 20, 39 gives Q1 = 17.5. Upper half 44, 48, 55, 109 gives Q3 = 51.5.
-4. IQR = 51.5 − 17.5 = 34.
-5. Range = [17.5 − 51, 51.5 + 51] = [−33.5, 102.5].
+1. Sort: $10, 15, 20, 39, 44, 48, 55, 109$.
+2. Median: $Q_2 = \dfrac{39 + 44}{2} = 41.5$
+3. The lower half $10, 15, 20, 39$ gives $Q_1 = 17.5$. The upper half $44, 48, 55, 109$ gives $Q_3 = 51.5$.
+4. $\text{IQR} = 51.5 - 17.5 = 34$
+5. Range: $[17.5 - 51,\; 51.5 + 51] = [-33.5,\; 102.5]$
 6. **Outlier: 109.**
 
 </Worked>
 
 <WatchOut>
 
-The final IQR slide labels the box “Q1 = −33.5”. That is the lower fence. Q1 is 17.5.
+The final IQR slide labels the box “Q1 = −33.5”. That is the lower fence. $Q_1$ is $17.5$.
 
 </WatchOut>
 
@@ -104,9 +111,10 @@ $$
 
 <Worked title="Min-max by hand">
 
-1. x: 39, 8, −12, 1, 0, −38, −37. Min = −38, max = 39, range = 77.
-2. 8 → (8 + 38) / 77 = 46 / 77 = **0.60**. −12 → 26 / 77 = 0.34.
-3. 39 → 1 and −38 → 0. The minimum always becomes 0 and the maximum 1.
+1. Data: $39, 8, -12, 1, 0, -38, -37$. The min is $-38$ and the max is $39$, so the range is $77$.
+2. $8 \to \dfrac{8 + 38}{77} = \dfrac{46}{77} \result{0.60}$
+3. $-12 \to \dfrac{26}{77} = 0.34$
+4. $39 \to 1$ and $-38 \to 0$. The minimum always becomes $0$ and the maximum $1$.
 
 </Worked>
 
@@ -134,9 +142,10 @@ $$
 
 <Worked title="Pearson: temperature and sales">
 
-1. x: 14.2, 16.4, 11.9, 15.2, 18.5 (mean 15.24). y: 215, 325, 185, 332, 406 (mean 292.6).
-2. Σ(x − $\bar{x}$)(y − $\bar{y}$) = 80.704 + 37.584 + 359.384 − 1.576 + 369.684 = 845.78.
-3. Σ(x − $\bar{x}$)² = 24.212. Σ(y − $\bar{y}$)² = 33061.2.
-4. r = 845.78 / √(24.212 × 33061.2) = **0.9453**. Strong positive linear relationship.
+1. $x$: $14.2, 16.4, 11.9, 15.2, 18.5$, so $\bar{x} = 15.24$.
+2. $y$: $215, 325, 185, 332, 406$, so $\bar{y} = 292.6$.
+3. $\sum (x - \bar{x})(y - \bar{y}) = 80.704 + 37.584 + 359.384 - 1.576 + 369.684 = 845.78$
+4. $\sum (x - \bar{x})^2 = 24.212$ and $\sum (y - \bar{y})^2 = 33061.2$
+5. $r = \dfrac{845.78}{\sqrt{24.212 \times 33061.2}} \result{0.9453}$. Strong positive linear relationship.
 
 </Worked>

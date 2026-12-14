@@ -28,8 +28,8 @@ tryThis: "One slider changes every metric. Find the threshold with the best F1."
 
 <Worked title="Batches">
 
-1. 30 examples, batch size 5: 30 / 5 = **6 iterations per epoch**.
-2. For 10 epochs: 6 × 10 = 60 iterations.
+1. 30 examples with batch size 5: $\dfrac{30}{5} \result{6}$ iterations per epoch.
+2. For 10 epochs: $6 \times 10 \result{60}$ iterations.
 
 </Worked>
 
@@ -68,7 +68,7 @@ tryThis: "One slider changes every metric. Find the threshold with the best F1."
 
 ## Regression metrics
 
-**Regression metrics.** Smaller MSE and MAE are better. R² is the share of variance explained.
+**Regression metrics.** Smaller MSE and MAE are better. $R^2$ is the share of variance explained.
 
 $$
 \text{MSE} = \frac{1}{N} \sum  (y - \hat{y})^{2}
@@ -84,16 +84,18 @@ $$
 
 <Worked title="MSE, MAE and R² on one table">
 
-1. y: 41, 45, 49, 47, 44. ŷ: 43.6, 44.4, 45.2, 46, 46.8.
-2. Errors y − ŷ: −2.6, 0.6, 3.8, 1, −2.8.
-3. Squares: 6.76, 0.36, 14.44, 1, 7.84. Sum = 30.4. **MSE = 30.4 / 5 = 6.08.**
-4. Absolute: 2.6 + 0.6 + 3.8 + 1 + 2.8 = 10.8. **MAE = 10.8 / 5 = 2.16.**
-5. Mean of y = 45.2. SS_tot = 17.64 + 0.04 + 14.44 + 3.24 + 1.44 = 36.8.
-6. **R² = 1 − 30.4 / 36.8 = 0.1739.** The model explains only about 17% of the variance.
+1. $y$: $41, 45, 49, 47, 44$ and $\hat{y}$: $43.6, 44.4, 45.2, 46, 46.8$.
+2. Errors $y - \hat{y}$: $-2.6, 0.6, 3.8, 1, -2.8$.
+3. Squares: $6.76, 0.36, 14.44, 1, 7.84$. Their sum is $30.4$.
+4. $\text{MSE} = \dfrac{30.4}{5} \result{6.08}$
+5. Absolute errors: $2.6 + 0.6 + 3.8 + 1 + 2.8 = 10.8$
+6. $\text{MAE} = \dfrac{10.8}{5} \result{2.16}$
+7. The mean is $\bar{y} = 45.2$, so $SS_{\text{tot}} = 17.64 + 0.04 + 14.44 + 3.24 + 1.44 = 36.8$.
+8. $R^2 = 1 - \dfrac{30.4}{36.8} \result{0.1739}$. The model explains only about 17% of the variance.
 
 </Worked>
 
-R² = 1 is perfect, 0 is no better than always predicting the mean, and negative is worse than that baseline.
+$R^2 = 1$ is perfect, 0 is no better than always predicting the mean, and negative is worse than that baseline.
 
 ## Classification metrics
 
@@ -124,11 +126,11 @@ $$
 
 <Worked title="Confusion matrix (the unsolved slide exercise)">
 
-1. TP = 45, FN = 20, FP = 5, TN = 30. Total 100.
-2. Accuracy = (45 + 30) / 100 = **0.75**.
-3. Precision = 45 / (45 + 5) = **0.90**.
-4. Recall = 45 / (45 + 20) = **0.692**.
-5. F1 = 2 × 0.90 × 0.692 / (0.90 + 0.692) = **0.783**.
+1. TP = 45, FN = 20, FP = 5, TN = 30. The total is 100.
+2. $\text{Accuracy} = \dfrac{45 + 30}{100} \result{0.75}$
+3. $\text{Precision} = \dfrac{45}{45 + 5} \result{0.90}$
+4. $\text{Recall} = \dfrac{45}{45 + 20} \result{0.692}$
+5. $F_1 = \dfrac{2 \times 0.90 \times 0.692}{0.90 + 0.692} \result{0.783}$
 
 </Worked>
 
@@ -138,4 +140,4 @@ That exercise swaps the table: its rows are the actual class, not the predicted 
 
 </WatchOut>
 
-**Accuracy can mislead.** With TP = 0, FP = 0, FN = 80, TN = 185, accuracy is 185 / 265 = 0.70, yet the model never finds a single spam email. Recall is 0.
+**Accuracy can mislead.** With TP = 0, FP = 0, FN = 80, TN = 185, accuracy is $\dfrac{185}{265} = 0.70$, yet the model never finds a single spam email. Recall is 0.

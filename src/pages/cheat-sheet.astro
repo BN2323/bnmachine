@@ -5,7 +5,7 @@ import PageHeader from '@/components/PageHeader.astro';
 import mustKnow from '@/content/mustKnow.json';
 import Page from '@/layouts/Page.astro';
 import { inCourseOrder } from '@/lib/lessons';
-import { boldToHtml } from '@/lib/richText';
+import { richText } from '@/lib/richText';
 
 const formulas = (await inCourseOrder(await getCollection('formulas'))).map((f) => f.data);
 const calculations = (await inCourseOrder(await getCollection('calculations'))).map((c) => c.data);
@@ -34,7 +34,7 @@ const calculations = (await inCourseOrder(await getCollection('calculations'))).
       <h2>{mustKnow.length} lines to know cold</h2>
       <ol>
         {mustKnow.map((line) => (
-          <li>{line}</li>
+          <li set:html={richText(line)} />
         ))}
       </ol>
       <h2>Calculation drills</h2>
@@ -42,11 +42,11 @@ const calculations = (await inCourseOrder(await getCollection('calculations'))).
       {calculations.map((calculation) => (
         <details class="drill">
           <summary>
-            {calculation.title}. {calculation.question}
+            <b>{calculation.title}.</b> <span set:html={richText(calculation.question)} />
           </summary>
           <ol>
             {calculation.steps.map((step) => (
-              <li set:html={boldToHtml(step)} />
+              <li set:html={richText(step)} />
             ))}
           </ol>
         </details>

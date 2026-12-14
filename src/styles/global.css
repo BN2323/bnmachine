@@ -659,9 +659,6 @@ input[type='checkbox'] {
 .contents li {
   padding-block: 4px;
 }
-.overline {
-  text-decoration: overline;
-}
 .prose h2 {
   scroll-margin-top: 16px;
   font-size: 25px;
@@ -700,6 +697,15 @@ th {
 }
 .katex-display > .katex {
   text-align: left;
+}
+.callout .katex .base,
+.drill .katex .base {
+  margin-block: 3px;
+}
+/* Steps with fractions need more air between them */
+.callout ol li:has(.katex),
+.drill ol li:has(.katex) {
+  margin-bottom: 12px;
 }
 .callout {
   padding: 16px 18px;
@@ -957,6 +963,18 @@ textarea {
   background: var(--mint);
 }
 
+.flashcard-actions small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+}
+.flashcard-note {
+  min-height: 1.6em;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
 /* Quiz */
 .quiz {
   display: grid;
@@ -1146,6 +1164,9 @@ summary {
   border: 3px solid var(--ink);
   border-radius: 14px;
   background: var(--panel);
+}
+.drill summary {
+  font-weight: 400;
 }
 .drill[open] summary {
   margin-bottom: 10px;

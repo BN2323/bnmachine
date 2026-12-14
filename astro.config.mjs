@@ -6,12 +6,16 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { katexOptions } from './src/lib/katexOptions.mjs';
 
 export default defineConfig({
   // Set `site` to the public address once the site has one.
   integrations: [react(), mdx()],
   markdown: {
-    processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }),
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [[rehypeKatex, katexOptions]],
+    }),
   },
   // Paths are spelled out so that a stray tsconfig.json in a parent folder is never picked up.
   vite: {

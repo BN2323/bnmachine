@@ -33,7 +33,7 @@ An **artificial neural network (ANN)** is a computing system inspired by, but no
 | --- | --- |
 | Dendrites receive signals | Inputs x |
 | Synapses connect neurons | Weights w |
-| Soma sums the signals | Σ weight × input + bias |
+| Soma sums the signals | $\sum \text{weight} \times \text{input} + \text{bias}$ |
 | Fires above a threshold | Activation function |
 | Axon passes the signal on | Output y |
 
@@ -48,16 +48,18 @@ An **activation function** is the gate that decides whether a neuron fires. With
 | Function | Formula | Range | Remember |
 | --- | --- | --- | --- |
 | Binary step | 1 if z ≥ 0, else 0 | 0 or 1 | No multi-class |
-| Sigmoid | 1 / (1 + e⁻ᶻ) | 0 to 1 | Binary output |
-| Tanh | (eᶻ − e⁻ᶻ) / (eᶻ + e⁻ᶻ) | −1 to 1 | Vanishing gradient, slow, expensive |
-| ReLU | max(0, z) | 0 to ∞ | Fast; dying ReLU problem |
-| Softmax | exp(zᵢ) / Σ exp(zⱼ) | 0 to 1, sums to 1 | Output layer only, multi-class |
+| Sigmoid | $\dfrac{1}{1 + e^{-z}}$ | 0 to 1 | Binary output |
+| Tanh | $\dfrac{e^z - e^{-z}}{e^z + e^{-z}}$ | −1 to 1 | Vanishing gradient, slow, expensive |
+| ReLU | $\max(0, z)$ | 0 to ∞ | Fast; dying ReLU problem |
+| Softmax | $\dfrac{e^{z_i}}{\sum e^{z_j}}$ | 0 to 1, sums to 1 | Output layer only, multi-class |
 
 <Worked title="One neuron by hand">
 
-1. x = (2, 3), w = (0.5, −1), b = 1.
-2. z = 0.5×2 + (−1)×3 + 1 = −1.
-3. ReLU → max(0, −1) = **0**. Step → **0**. Sigmoid → 1 / (1 + e¹) = **0.27**. Tanh → **−0.76**.
+1. $x = (2, 3)$, $w = (0.5, -1)$ and $b = 1$.
+2. $z = 0.5 \times 2 + (-1) \times 3 + 1 = -1$
+3. ReLU: $\max(0, -1) \result{0}$. Step: $\mathbf{0}$.
+4. Sigmoid: $\dfrac{1}{1 + e^{1}} \result{0.27}$
+5. Tanh: $\tanh(-1) \result{-0.76}$
 
 </Worked>
 

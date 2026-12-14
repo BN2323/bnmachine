@@ -1,11 +1,17 @@
+import katex from 'katex';
+import { katexOptions } from './katexOptions.mjs';
+
 const escapeHtml = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-const overline = (letter: string) => `<span class="overline">${letter}</span>`;
-
-/** Turns **bold** and the mean symbols (x̄, ȳ) into markup and escapes everything else. */
-export const boldToHtml = (text: string) =>
-  escapeHtml(text)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replaceAll('x\u0304', overline('x'))
-    .replaceAll('\u0233', overline('y'));
+/** Renders text with **bold** and $LaTeX$ as HTML. Use it at build time only: KaTeX is large. */
+export function richText(text: string): string {
+  return text
+    .split(/(\$[^$]+\$)/)
+    .map((part) =>
+      part.startsWith('$')
+        ? katex.renderToString(part.slice(1, -1), katexOptions)
+        : escapeHtml(part).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'),
+    )
+    .join('');
+}

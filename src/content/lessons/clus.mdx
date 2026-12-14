@@ -49,16 +49,16 @@ $$
 
 <Worked title="Three distances for a = (1, 2), b = (4, 6)">
 
-1. Differences are 3 and 4.
-2. Euclidean = √(9 + 16) = **5**. Squared Euclidean = 25.
-3. Manhattan = 3 + 4 = **7**.
-4. Cosine = (1×4 + 2×6) / (√5 × √52) = 16 / 16.12 = **0.992**, so almost the same direction.
+1. The differences are $\Delta x = 3$ and $\Delta y = 4$.
+2. Euclidean: $\sqrt{3^2 + 4^2} = \sqrt{9 + 16} \result{5}$. Squared Euclidean is $25$.
+3. Manhattan: $3 + 4 \result{7}$.
+4. Cosine: $\dfrac{1 \times 4 + 2 \times 6}{\sqrt{5} \times \sqrt{52}} = \dfrac{16}{16.12} \result{0.992}$, so almost the same direction.
 
 </Worked>
 
 <WatchOut>
 
-The slide calls the cosine formula a distance. Strictly it is cosine **similarity**, and distance = 1 − similarity.
+The slide calls the cosine formula a distance. Strictly it is cosine **similarity**, and distance $= 1 -$ similarity.
 
 </WatchOut>
 
@@ -74,10 +74,11 @@ The slide calls the cosine formula a distance. Strictly it is cosine **similarit
 
 <Worked title="K-means by hand, k = 2">
 
-1. Data: 1, 2, 3, 8, 9, 10. Start centroids at 1 and 2.
-2. Assign: \{1\} and \{2, 3, 8, 9, 10\}. New centroids: 1 and 6.4.
-3. Assign: \{1, 2, 3\} and \{8, 9, 10\}. New centroids: 2 and 9.
-4. Assign again: no change, so **stop**. WCSS = (1 + 0 + 1) + (1 + 0 + 1) = 4.
+1. Data: $1, 2, 3, 8, 9, 10$. Start the centroids at $1$ and $2$.
+2. Assign: $\{1\}$ and $\{2, 3, 8, 9, 10\}$. New centroids: $1$ and $6.4$.
+3. Assign: $\{1, 2, 3\}$ and $\{8, 9, 10\}$. New centroids: $2$ and $9$.
+4. Assign again: no change, so **stop**.
+5. $\text{WCSS} = (1 + 0 + 1) + (1 + 0 + 1) \result{4}$
 
 </Worked>
 
