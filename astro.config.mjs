@@ -10,6 +10,8 @@ import { katexOptions } from './src/lib/katexOptions.mjs';
 
 export default defineConfig({
   // Set `site` to the public address once the site has one.
+  // Load a page as soon as someone points at or touches its link.
+  prefetch: { prefetchAll: true },
   integrations: [react(), mdx()],
   markdown: {
     processor: unified({

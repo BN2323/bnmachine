@@ -15,6 +15,7 @@ You need Node.js 22.12 or newer.
 ```sh
 npm install
 npm run dev       # work on the site at http://localhost:4321
+npm start         # the fast, finished site, the way visitors get it
 npm test          # test the maths and the game levels
 npm run check     # check types
 npm run build     # write the finished site to dist/
