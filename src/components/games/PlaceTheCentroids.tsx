@@ -5,6 +5,7 @@ import { formatNumber } from '@/lib/format';
 import { elbowCurve, makeBlobs, wcss } from '@/lib/kmeans';
 import type { Point } from '@/lib/linearRegression';
 import { createRandom } from '@/lib/random';
+import { Feedback } from './Feedback';
 import { Game } from './Game';
 
 const TOLERANCE = 1.25;
@@ -64,15 +65,11 @@ function Round({ points, k, onFinish }: Level & { onFinish: (won: boolean) => vo
           </button>
         </Row>
       )}
-      <p aria-live="polite">
-        {isLocked && (
-          <>
-            <b>{won ? 'You cluster like a computer.' : 'K-means did better.'}</b> Your WCSS is{' '}
-            {formatNumber(yours)} and the best found is {formatNumber(best)}. The best spot for a
-            centroid is the mean of its group.
-          </>
-        )}
-      </p>
+      <Feedback won={isLocked ? won : undefined}>
+        <b>{won ? 'You cluster like a computer.' : 'K-means did better.'}</b> Your WCSS is{' '}
+        {formatNumber(yours)} and the best found is {formatNumber(best)}. The best spot for a
+        centroid is the mean of its group.
+      </Feedback>
     </>
   );
 }
@@ -81,9 +78,6 @@ export default function PlaceTheCentroids() {
   return (
     <Game<Level>
       id="clus"
-      title="Place the centroids"
-      rules="Be k-means. Click where the centre of each group should be. You get the point if your WCSS is within 25% of the best one found."
-      rounds={4}
       makeLevel={(random, round) => ({ points: makeBlobs(9, random), k: [4, 3, 4, 2][round] })}
     >
       {(level, onFinish) => <Round {...level} onFinish={onFinish} />}

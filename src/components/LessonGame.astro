@@ -18,13 +18,15 @@ interface Props {
 const { lesson } = Astro.props;
 ---
 
-{lesson === 'ai' && <BeatTheRobot client:visible />}
-{lesson === 'ml' && <SortTheTask client:visible />}
-{lesson === 'data' && <OutlierHunter client:visible />}
-{lesson === 'viz' && <ChartDetective client:visible />}
-{lesson === 'lin' && <EyeballTheLine client:visible />}
-{lesson === 'log' && <WhichClass client:visible />}
-{lesson === 'eval' && <ModelDoctor client:visible />}
-{lesson === 'tree' && <BestQuestion client:visible />}
-{lesson === 'clus' && <PlaceTheCentroids client:visible />}
-{lesson === 'nn' && <TuneTheNeuron client:visible />}
+<div class="game-slot">
+  {lesson === 'ai' && <BeatTheRobot client:visible />}
+  {lesson === 'ml' && <SortTheTask client:visible />}
+  {lesson === 'data' && <OutlierHunter client:visible />}
+  {lesson === 'viz' && <ChartDetective client:visible />}
+  {lesson === 'lin' && <EyeballTheLine client:visible />}
+  {lesson === 'log' && <WhichClass client:visible />}
+  {lesson === 'eval' && <ModelDoctor client:visible />}
+  {lesson === 'tree' && <BestQuestion client:visible />}
+  {lesson === 'clus' && <PlaceTheCentroids client:visible />}
+  {lesson === 'nn' && <TuneTheNeuron client:visible />}
+</div>

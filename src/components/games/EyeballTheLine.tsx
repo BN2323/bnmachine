@@ -3,6 +3,7 @@ import { RegressionPlot } from '@/components/demos/RegressionPlot';
 import { formatNumber } from '@/lib/format';
 import { makeLinePoints } from '@/lib/gameLevels';
 import { leastSquares, meanSquaredError, type Line, type Point } from '@/lib/linearRegression';
+import { Feedback } from './Feedback';
 import { Game } from './Game';
 
 /** You win the point if your MSE is at most this many times the best possible. */
@@ -26,7 +27,7 @@ function Round({ points, onFinish }: { points: Point[]; onFinish: (won: boolean)
       />
       {!isLocked && (
         <button
-          className="primary game-next"
+          className="primary big"
           onClick={() => {
             setLocked(true);
             onFinish(won);
@@ -35,28 +36,18 @@ function Round({ points, onFinish }: { points: Point[]; onFinish: (won: boolean)
           Lock in my line
         </button>
       )}
-      <p aria-live="polite">
-        {isLocked && (
-          <>
-            <b>{won ? 'Great eye.' : 'Not close enough.'}</b> Your MSE is {formatNumber(yours)} and
-            the lowest possible is {formatNumber(lowest)}, at ŷ = {formatNumber(best.w)}x +{' '}
-            {formatNumber(best.b)} (the green line).
-          </>
-        )}
-      </p>
+      <Feedback won={isLocked ? won : undefined}>
+        <b>{won ? 'Great eye.' : 'Not close enough.'}</b> Your MSE is {formatNumber(yours)} and the
+        lowest possible is {formatNumber(lowest)}, at ŷ = {formatNumber(best.w)}x +{' '}
+        {formatNumber(best.b)} (the green line).
+      </Feedback>
     </>
   );
 }
 
 export default function EyeballTheLine() {
   return (
-    <Game
-      id="lin"
-      title="Eyeball the line"
-      rules="Be the gradient descent. Place the best straight line by eye. You get the point if your MSE is within 30% of the lowest possible."
-      rounds={4}
-      makeLevel={makeLinePoints}
-    >
+    <Game id="lin" makeLevel={makeLinePoints}>
       {(points, onFinish) => <Round points={points} onFinish={onFinish} />}
     </Game>
   );

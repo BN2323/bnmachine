@@ -1,0 +1,39 @@
+---
+import { GAME_IDS, GAMES, type GameId } from '@/components/games/gameInfo';
+import LessonGame from '@/components/LessonGame.astro';
+import MoveLinks from '@/components/ui/MoveLinks';
+import Page from '@/layouts/Page.astro';
+import { bandFor, getLessonNames } from '@/lib/lessons';
+
+interface Props {
+  id: GameId;
+}
+
+export function getStaticPaths() {
+  return GAME_IDS.map((id) => ({ params: { game: id }, props: { id } }));
+}
+
+const { id } = Astro.props;
+const { title, goal } = GAMES[id];
+const position = GAME_IDS.indexOf(id);
+const lesson = (await getLessonNames()).find((l) => l.id === id)!;
+const linkTo = (other?: GameId) => other && { href: `/games/${other}/`, title: GAMES[other].title };
+---
+
+<Page title={title} description={goal}>
+  <div class={`band game-stage ${bandFor(position + 1)}`}>
+    <div class="wrap">
+      <h1 class="sr-only">{title}</h1>
+      <p class="game-crumbs">
+        <a href="/games/">All games</a>
+        <a href={`/lessons/${id}/`}>Lesson: {lesson.title}</a>
+      </p>
+      <LessonGame lesson={id} />
+      <MoveLinks
+        noun="game"
+        previous={linkTo(GAME_IDS[position - 1])}
+        next={linkTo(GAME_IDS[position + 1])}
+      />
+    </div>
+  </div>
+</Page>

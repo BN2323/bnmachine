@@ -1,4 +1,5 @@
 import { Tokkae } from '@/components/Tokkae';
+import MoveLinks from '@/components/ui/MoveLinks';
 import { useStored } from '@/hooks/useStored';
 
 interface Props {
@@ -33,19 +34,19 @@ export default function FinishLesson({ lesson, goals, previous, next }: Props) {
           />
           Yes, this lesson is finished
         </label>
-        <div className="row">
-          <a className="button primary" href={next ? `/lessons/${next.id}/` : '/cases/'}>
-            {next ? `Next lesson: ${next.title}` : 'All lessons done. Practise exam cases'}
-          </a>
-          {previous && (
-            <a className="button" href={`/lessons/${previous.id}/`}>
-              Previous: {previous.title}
+        <MoveLinks
+          noun="lesson"
+          previous={previous && { href: `/lessons/${previous.id}/`, title: previous.title }}
+          next={next && { href: `/lessons/${next.id}/`, title: next.title }}
+        />
+        <p className="finish-more">
+          {!next && (
+            <a className="button primary big" href="/cases/">
+              All lessons done. Practise exam cases
             </a>
           )}
-          <a className="button" href="/">
-            All lessons
-          </a>
-        </div>
+          <a href="/">See all lessons</a>
+        </p>
       </div>
     </div>
   );

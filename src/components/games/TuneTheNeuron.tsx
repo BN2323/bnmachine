@@ -3,6 +3,7 @@ import { Chart } from '@/components/ui/Chart';
 import { Row, Slider, Sliders } from '@/components/ui/controls';
 import { Dot } from '@/components/ui/marks';
 import { formatNumber } from '@/lib/format';
+import { Feedback } from './Feedback';
 import { Game } from './Game';
 
 const HEIGHT = 300;
@@ -153,29 +154,19 @@ function Round({ level, onFinish }: { level: Level; onFinish: (won: boolean) => 
           <button onClick={() => finish(!level.isPossible)}>One neuron cannot do this</button>
         </Row>
       )}
-      <p aria-live="polite">
-        {isLocked && (
-          <>
-            <b>
-              {won ? 'Correct.' : level.isPossible ? 'It was possible.' : 'This one is impossible.'}
-            </b>{' '}
-            {level.lesson}
-          </>
-        )}
-      </p>
+      <Feedback won={won}>
+        <b>
+          {won ? 'Correct.' : level.isPossible ? 'It was possible.' : 'This one is impossible.'}
+        </b>{' '}
+        {level.lesson}
+      </Feedback>
     </>
   );
 }
 
 export default function TuneTheNeuron() {
   return (
-    <Game
-      id="nn"
-      title="Tune the neuron"
-      rules="Set two weights and a bias so that one neuron gives the right output at all four corners. Careful: one of the puzzles cannot be solved by a single neuron."
-      rounds={LEVELS.length}
-      makeLevel={(_, round) => LEVELS[round]}
-    >
+    <Game id="nn" makeLevel={(_, round) => LEVELS[round]}>
       {(level, onFinish) => <Round level={level} onFinish={onFinish} />}
     </Game>
   );

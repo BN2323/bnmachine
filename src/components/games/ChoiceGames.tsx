@@ -1,7 +1,7 @@
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Bars } from '@/components/ui/controls';
 import { Chart } from '@/components/ui/Chart';
-import { Dot } from '@/components/ui/marks';
+import { Curve, Dot } from '@/components/ui/marks';
 import { sigmoid } from '@/lib/classification';
 import { formatNumber } from '@/lib/format';
 import {
@@ -13,76 +13,103 @@ import {
   type Split,
 } from '@/lib/gameLevels';
 import { shuffle } from '@/lib/random';
+import { ChartIcon } from './ChartIcon';
 import { CHART_CASES, LEARNING_CASES, METRIC_CASES } from './choiceData';
 import { ChoiceRound, type Choice } from './ChoiceRound';
 import { Game } from './Game';
+import type { GameId } from './gameInfo';
 
 /** A fixed set of questions, asked in a random order without repeats. */
 function QuestionGame({
   id,
-  title,
-  rules,
   cases,
+  icon,
 }: {
-  id: string;
-  title: string;
-  rules: string;
+  id: GameId;
   cases: Choice[];
+  icon?: (option: string) => ReactNode;
 }) {
   const order = useRef(cases);
   return (
     <Game
       id={id}
-      title={title}
-      rules={rules}
-      rounds={cases.length}
       makeLevel={(random, round) => {
         if (round === 0) order.current = shuffle(cases, random);
         return order.current[round];
       }}
     >
-      {(choice, onFinish) => <ChoiceRound {...choice} onFinish={onFinish} />}
+      {(choice, onFinish) => <ChoiceRound {...choice} icon={icon} onFinish={onFinish} />}
     </Game>
   );
 }
 
-export const SortTheTask = () => (
-  <QuestionGame
-    id="ml"
-    title="Sort the task"
-    rules="Ten real tasks. Decide what kind of learning each one needs."
-    cases={LEARNING_CASES}
-  />
-);
+export const SortTheTask = () => <QuestionGame id="ml" cases={LEARNING_CASES} />;
 
 export const ChartDetective = () => (
-  <QuestionGame
-    id="viz"
-    title="Chart detective"
-    rules="Someone needs a chart. Read what they want to show, then pick the best type."
-    cases={CHART_CASES}
-  />
+  <QuestionGame id="viz" cases={CHART_CASES} icon={(name) => <ChartIcon name={name} />} />
 );
+
+const CURVE_HEIGHT = 130;
+
+/** The sigmoid curve with the player's z on it. */
+function SigmoidPicture({ z }: { z: number }) {
+  const limit = Math.max(6, Math.abs(z) + 1);
+  return (
+    <Chart label={`Sigmoid curve with a dot at z = ${formatNumber(z, 1)}`} height={CURVE_HEIGHT}>
+      {(width) => {
+        const at = (value: number) => ({
+          x: ((value + limit) / (2 * limit)) * width,
+          y: CURVE_HEIGHT - 14 - sigmoid(value) * (CURVE_HEIGHT - 28),
+        });
+        const dot = at(z);
+        return (
+          <>
+            <rect x={width / 2} width={width / 2} height={CURVE_HEIGHT} fill="var(--tint)" />
+            <text x={8} y={18}>
+              Class 0
+            </text>
+            <text x={width - 8} y={CURVE_HEIGHT - 10} textAnchor="end">
+              Class 1
+            </text>
+            <Curve
+              points={Array.from({ length: 81 }, (_, i) => at((i / 40 - 1) * limit))}
+              color="var(--series-1)"
+            />
+            <Dot cx={dot.x} cy={dot.y} r={10} fill="var(--series-2)" />
+          </>
+        );
+      }}
+    </Chart>
+  );
+}
 
 export function WhichClass() {
   return (
-    <Game
-      id="log"
-      title="Which class?"
-      rules="Work out z = wx + b in your head. If z is 0 or more, the probability is at least 0.5, so the answer is class 1. No calculator needed."
-      rounds={8}
-      makeLevel={makeSigmoidQuestion}
-    >
+    <Game id="log" makeLevel={makeSigmoidQuestion}>
       {({ w, b, x }, onFinish) => {
         const z = w * x + b;
         return (
           <ChoiceRound
-            prompt={`w = ${formatNumber(w, 1)},  b = ${formatNumber(b, 0)},  x = ${x}`}
+            prompt="Which class does the model predict?"
             options={['Class 0', 'Class 1']}
             answer={z >= 0 ? 1 : 0}
             why={`z = ${formatNumber(w, 1)} × ${x} + (${formatNumber(b, 0)}) = ${formatNumber(z, 1)}, so the probability is ${formatNumber(sigmoid(z))}.`}
             onFinish={onFinish}
-          />
+            reveal={<SigmoidPicture z={z} />}
+          >
+            <dl className="number-tiles">
+              {[
+                ['w', formatNumber(w, 1)],
+                ['x', String(x)],
+                ['b', formatNumber(b, 0)],
+              ].map(([name, value]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </ChoiceRound>
         );
       }}
     </Game>
@@ -103,9 +130,6 @@ export function ModelDoctor() {
   return (
     <Game
       id="eval"
-      title="Model doctor"
-      rules="Sick models are waiting. Read the two error values and give a diagnosis. Some patients need the right metric instead."
-      rounds={8}
       makeLevel={(random, round) => {
         const diagnosis = DIAGNOSES[random.int(3)];
         return {
@@ -178,13 +202,7 @@ function SplitPicture({ split, name }: { split: Split; name: string }) {
 
 export function BestQuestion() {
   return (
-    <Game
-      id="tree"
-      title="Best question"
-      rules="You are the decision tree. Each question sorts the same ten examples into two boxes: green for yes, coral for no. Pick the question that leaves the purest boxes."
-      rounds={6}
-      makeLevel={makeSplits}
-    >
+    <Game id="tree" makeLevel={makeSplits}>
       {(splits, onFinish) => {
         const gains = splits.map(informationGain);
         return (

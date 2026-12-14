@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { formatNumber } from '@/lib/format';
 import { makeOutlierRound } from '@/lib/gameLevels';
 import { boxSummary } from '@/lib/stats';
+import { Feedback } from './Feedback';
 import { Game } from './Game';
 
 function Round({ values, onFinish }: { values: number[]; onFinish: (won: boolean) => void }) {
@@ -41,7 +42,7 @@ function Round({ values, onFinish }: { values: number[]; onFinish: (won: boolean
       </div>
       {!isChecked && (
         <button
-          className="primary game-next"
+          className="primary big"
           onClick={() => {
             setChecked(true);
             onFinish(isCorrect);
@@ -50,29 +51,19 @@ function Round({ values, onFinish }: { values: number[]; onFinish: (won: boolean
           {picked.length ? 'Check my outliers' : 'There is no outlier'}
         </button>
       )}
-      <p aria-live="polite">
-        {isChecked && (
-          <>
-            <b>{isCorrect ? 'Correct.' : 'Not quite.'}</b> Q1 = {formatNumber(box.q1, 1)}, Q3 ={' '}
-            {formatNumber(box.q3, 1)}, IQR = {formatNumber(box.iqr, 1)}. Keep values from{' '}
-            {formatNumber(box.lowerFence, 2)} to {formatNumber(box.upperFence, 2)}. Outliers:{' '}
-            {box.outliers.map((v) => formatNumber(v, 0)).join(', ') || 'none'}.
-          </>
-        )}
-      </p>
+      <Feedback won={isChecked ? isCorrect : undefined}>
+        <b>{isCorrect ? 'Correct.' : 'Not quite.'}</b> Q1 = {formatNumber(box.q1, 1)}, Q3 ={' '}
+        {formatNumber(box.q3, 1)}, IQR = {formatNumber(box.iqr, 1)}. Keep values from{' '}
+        {formatNumber(box.lowerFence, 2)} to {formatNumber(box.upperFence, 2)}. Outliers:{' '}
+        {box.outliers.map((v) => formatNumber(v, 0)).join(', ') || 'none'}.
+      </Feedback>
     </>
   );
 }
 
 export default function OutlierHunter() {
   return (
-    <Game
-      id="data"
-      title="Outlier hunter"
-      rules="Eight sorted numbers. Find Q1, Q3 and the IQR on paper, then select every number outside the fences. This is exactly the sum an exam likes to ask."
-      rounds={5}
-      makeLevel={makeOutlierRound}
-    >
+    <Game id="data" makeLevel={makeOutlierRound}>
       {(values, onFinish) => <Round values={values} onFinish={onFinish} />}
     </Game>
   );
