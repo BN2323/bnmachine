@@ -1,4 +1,5 @@
 // @ts-check
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
@@ -11,5 +12,15 @@ export default defineConfig({
   integrations: [react(), mdx()],
   markdown: {
     processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }),
+  },
+  // Paths are spelled out so that a stray tsconfig.json in a parent folder is never picked up.
+  vite: {
+    resolve: {
+      tsconfigPaths: false,
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
+    build: {
+      rolldownOptions: { tsconfig: fileURLToPath(new URL('./tsconfig.json', import.meta.url)) },
+    },
   },
 });
