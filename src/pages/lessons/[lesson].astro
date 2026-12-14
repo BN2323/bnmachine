@@ -46,6 +46,18 @@ const STEPS = [
 ---
 
 <Page title={title} description={idea}>
+  <nav class="step-nav" aria-label="Steps in this lesson">
+    <ol>
+      {STEPS.map(([id, label], i) => (
+        <li>
+          <a href={`#${id}`}>
+            {i + 1}. {label}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
   <header id="idea" class={`band ${bandFor(order)}`}>
     <div class="wrap lesson-head">
       <div>
@@ -69,18 +81,6 @@ const STEPS = [
       </div>
     </div>
   </header>
-
-  <nav class="step-nav" aria-label="Steps in this lesson">
-    <ol>
-      {STEPS.map(([id, label], i) => (
-        <li>
-          <a href={`#${id}`}>
-            {i + 1}. {label}
-          </a>
-        </li>
-      ))}
-    </ol>
-  </nav>
 
   <LessonStep id="see" number={2} title="See it" intro={tryThis} class="tinted">
     <LessonDemos lesson={lesson.id} />

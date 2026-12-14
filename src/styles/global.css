@@ -26,6 +26,7 @@
 
   --font-body: 'Instrument Sans Variable', 'Segoe UI', sans-serif;
   --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --step-nav-height: 56px;
   --gutter: max(16px, 4vw);
 }
 
@@ -35,7 +36,7 @@
   min-width: 0;
 }
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: var(--step-nav-height);
   scroll-behavior: smooth;
 }
 body {
@@ -212,6 +213,7 @@ input[type='checkbox'] {
   flex: none;
 }
 .step-nav {
+  height: var(--step-nav-height);
   position: sticky;
   top: 0;
   z-index: 5;
@@ -657,6 +659,7 @@ input[type='checkbox'] {
   text-decoration: overline;
 }
 .prose h2 {
+  scroll-margin-top: 16px;
   font-size: 25px;
   margin: 44px 0 14px;
 }
